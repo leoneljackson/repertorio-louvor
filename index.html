@@ -161,47 +161,6 @@
             outline: none;
         }
 
-        .metronome-section {
-            margin-bottom: 15px;
-            background: #161616;
-            padding: 12px;
-            border-radius: 8px;
-            text-align: center;
-            border: 1px solid #282828;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .metronome-info {
-            font-size: 0.85rem;
-            color: var(--accent);
-            font-weight: bold;
-            text-align: left;
-        }
-
-        .btn-metro {
-            background-color: #262626;
-            color: var(--text-main);
-            border: 1px solid #444;
-            padding: 8px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: bold;
-            transition: all 0.2s ease;
-        }
-
-        .btn-metro:hover {
-            background-color: #333;
-        }
-
-        .btn-metro.active {
-            background-color: var(--secondary-color);
-            color: #121212;
-            border-color: var(--secondary-color);
-        }
-
         .lyrics-container {
             background-color: #161616;
             border-radius: 8px;
@@ -251,12 +210,18 @@
 
         <!-- MÚSICA 1 -->
         <div class="song-card" id="musica-1">
-            <h2 class="song-title">1. Firmeza na Fé</h2>
+            <h2 class="song-title">1. Jesus em Tua presença</h2>
             <div class="instruments-grid">
                 <button class="btn-instrument" onclick="selecionarInstrumento(this, 1, 'canto', 'Trilha: Canto / Vocal')">Canto</button>
                 <button class="btn-instrument" onclick="selecionarInstrumento(this, 1, 'violao', 'Trilha: Violão')">Toco violão</button>
+                <button class="btn-instrument" onclick="toggleSubMenu(this, 1, 'cajon')">Toco Cajon/Baixo</button>
                 <button class="btn-instrument" onclick="toggleSubMenu(this, 1, 'teclado')">Toco teclado</button>
                 <button class="btn-instrument" onclick="toggleSubMenu(this, 1, 'guitarra')">Toco guitarra</button>
+            </div>
+            <div class="sub-group" id="submenu-cajon-1">
+                <span>Cajon/Baixo:</span>
+                <button class="btn-sub active" onclick="selecionarSubFaixa(this, 1, 'cajon', 'Trilha: Cajon/Baixo Padrão')">Padrão</button>
+                <button class="btn-sub" onclick="selecionarSubFaixa(this, 1, 'cajon_isolado', 'Trilha: Cajon Isolado')">Cajon isolado</button>
             </div>
             <div class="sub-group" id="submenu-teclado-1">
                 <span>Teclado:</span>
@@ -272,91 +237,26 @@
                 <div class="player-status" id="status-1">Selecione uma opção acima para carregar o áudio</div>
                 <audio id="audio-1" controls preload="auto"><source id="source-1" src="" type="audio/mpeg"></audio>
             </div>
-            <div class="metronome-section">
-                <div class="metronome-info">Metrônomo<br><span id="metro-label-1" style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">Compasso: 3/4 | 80 BPM</span></div>
-                <button class="btn-metro" id="btn-metro-1" onclick="toggleMetronomo(1)">Iniciar Metrônomo</button>
-            </div>
             <div class="lyrics-container">
                 <div class="lyrics-title">Letra / Cifra</div>
-                <pre class="lyrics-text">Ipalpha
-Tom: E
-
-[Intro] E C#m7 B E/G#   A B E
-
-[Primeira Parte]
-
-         E     C#m7 B     E/G#     A      B    E
-Somente ponho a minha fé na graça excelsa de Jesus
-           E  C#m7 B          E/G#    A      B    E
-No sacrifício remi – dor. No sangue do bom Redentor
-
-[Refrão]
-
-         E            A         E      C#m7 B
-A minha fé e o meu amor estão firmados no Senhor
-         E/G# A B          E    C#m7 B E/G# A B E
-Estão firma - dos no Senhor
-
-[Segunda Parte]
-
-            E     C#m7 B     E/G# A      B    E
-Se não lhe posso a face ver é pela fé que vou viver
-           E  C#m7 B          E/G#    A      B    E
-Em cada prova supor – tar, eu hei de Nele confiar
-
-[Refrão]
-
-         E            A         E      C#m7 B
-A minha fé e o meu amor estão firmados no Senhor
-         E/G# A B          E    C#m7 B E/G# A B E
-Estão firma - dos no Senhor
-
-[Terceira Parte]
-
-        E    C#m7 B        E/G# A        B    E
-A Sua graça é re – al, abrigo traz no temporal
-           E        C#m7    B      E/G#    A    B  E
-Ao vir cercar-me a tenta - ção me fortalece a Sua mão
-
-[Refrão]
-
-         E            A         E      C#m7 B
-A minha fé e o meu amor estão firmados no Senhor
-         E/G# A B          E    C#m7 B E/G# A B E
-Estão firma - dos no Senhor
-
-
-[Quarta Parte]
-
-               E    C#m7 B    E/G# A        B        E
-Quando a trombeta ressoar, irei com Ele me encontrar
-E
-E com os salvos canta...rei, louvor eterno ao Grande Rei
-
-[Refrão]
-
-         E            A         E      C#m7 B
-A minha fé e o meu amor estão firmados no Senhor
-         E/G# A B          E    C#m7 B E/G# A B E
-Estão firma - dos no Senhor
-
-         E            A         E      C#m7 B
-A minha fé e o meu amor estão firmados no Senhor
-         E/G# A B          E    C#m7 B E/G# A B E
-Estão firma - dos no Senhor
-
-[Final] E C#m7 B E/G# A B E</pre>
+                <pre class="lyrics-text">cifra enviada em PDF</pre>
             </div>
         </div>
 
         <!-- MÚSICA 2 -->
         <div class="song-card" id="musica-2">
-            <h2 class="song-title">2. Castelo Forte</h2>
+            <h2 class="song-title">2. Eu te quero</h2>
             <div class="instruments-grid">
                 <button class="btn-instrument" onclick="selecionarInstrumento(this, 2, 'canto', 'Trilha: Canto / Vocal')">Canto</button>
                 <button class="btn-instrument" onclick="selecionarInstrumento(this, 2, 'violao', 'Trilha: Violão')">Toco violão</button>
+                <button class="btn-instrument" onclick="toggleSubMenu(this, 2, 'cajon')">Toco Cajon/Baixo</button>
                 <button class="btn-instrument" onclick="toggleSubMenu(this, 2, 'teclado')">Toco teclado</button>
                 <button class="btn-instrument" onclick="toggleSubMenu(this, 2, 'guitarra')">Toco guitarra</button>
+            </div>
+            <div class="sub-group" id="submenu-cajon-2">
+                <span>Cajon/Baixo:</span>
+                <button class="btn-sub active" onclick="selecionarSubFaixa(this, 2, 'cajon', 'Trilha: Cajon/Baixo Padrão')">Padrão</button>
+                <button class="btn-sub" onclick="selecionarSubFaixa(this, 2, 'cajon_isolado', 'Trilha: Cajon Isolado')">Cajon isolado</button>
             </div>
             <div class="sub-group" id="submenu-teclado-2">
                 <span>Teclado:</span>
@@ -372,70 +272,26 @@ Estão firma - dos no Senhor
                 <div class="player-status" id="status-2">Selecione uma opção acima para carregar o áudio</div>
                 <audio id="audio-2" controls preload="auto"><source id="source-2" src="" type="audio/mpeg"></audio>
             </div>
-            <div class="metronome-section">
-                <div class="metronome-info">Metrônomo<br><span id="metro-label-2" style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">Compasso: 4/4 | 120 BPM</span></div>
-                <button class="btn-metro" id="btn-metro-2" onclick="toggleMetronomo(2)">Iniciar Metrônomo</button>
-            </div>
             <div class="lyrics-container">
                 <div class="lyrics-title">Letra / Cifra</div>
-                <pre class="lyrics-text">IPALPHA
-Tom: A
-
-[Intro] A
-
-A                 D     A   F#m         D     A
-Castelo forte é o nosso Deus,    escudo e boa espada
-A                D      A    F#m        D        A
-Com Seu poder defende os Seus,    a sua igreja amada
-
-     F#m    D     A        F#m      D    A
-Com força e com furor, nos prova o tentador
-    F#m     D   A       F#m     D    C#m D
-Com artimanhas tais e astúcias infernais
-                         A D A
-Que iguais não há na Terra
-
-A             D    A   F#m         D        A
-A nossa força nada faz,  estamos, nós perdidos
-A                 D     A     F#m        D     A
-Mas nosso Deus socorro traz, e   somos protegidos
-   F#m    D     A      F#m    D      A
-Defende-nos Jesus, o que venceu na cruz
-    F#m     D     A          F#m      D    C#m D
-Senhor dos altos Céus, que sendo o próprio Deus
-                    A D A
-Triunfa na batalha
-
-A                  D    A   F#m        D        A
-Sim, que a palavra ficará,   sabemos com certeza
-A             D   A      F#m        D    A
-Pois ela nos ajudará, com   armas de defesa
-   F#m    D     A      F#m    D          A
-Se temos de perder, família, bens e poder
-    F#m    D    A       F#m    D    C#m D
-Embora a vida vá, por nós Jesus está
-                    A D A
-E nos dará Seu reino
-
-A                 D     A   Bm
-Castelo forte é o nosso Deus
-F#m       D               A
- Castelo forte é o nosso Deus
-A                 D     A Bm
-Castelo forte é o nosso Deus
-F#m       D               A
- Castelo forte é o nosso Deus</pre>
+                <pre class="lyrics-text">cifra enviada em PDF</pre>
             </div>
         </div>
 
         <!-- MÚSICA 3 -->
         <div class="song-card" id="musica-3">
-            <h2 class="song-title">3. Estamos de Pé</h2>
+            <h2 class="song-title">3. Atos 2</h2>
             <div class="instruments-grid">
                 <button class="btn-instrument" onclick="selecionarInstrumento(this, 3, 'canto', 'Trilha: Canto / Vocal')">Canto</button>
                 <button class="btn-instrument" onclick="selecionarInstrumento(this, 3, 'violao', 'Trilha: Violão')">Toco violão</button>
+                <button class="btn-instrument" onclick="toggleSubMenu(this, 3, 'cajon')">Toco Cajon/Baixo</button>
                 <button class="btn-instrument" onclick="toggleSubMenu(this, 3, 'teclado')">Toco teclado</button>
                 <button class="btn-instrument" onclick="toggleSubMenu(this, 3, 'guitarra')">Toco guitarra</button>
+            </div>
+            <div class="sub-group" id="submenu-cajon-3">
+                <span>Cajon/Baixo:</span>
+                <button class="btn-sub active" onclick="selecionarSubFaixa(this, 3, 'cajon', 'Trilha: Cajon/Baixo Padrão')">Padrão</button>
+                <button class="btn-sub" onclick="selecionarSubFaixa(this, 3, 'cajon_isolado', 'Trilha: Cajon Isolado')">Cajon isolado</button>
             </div>
             <div class="sub-group" id="submenu-teclado-3">
                 <span>Teclado:</span>
@@ -451,177 +307,26 @@ F#m       D               A
                 <div class="player-status" id="status-3">Selecione uma opção acima para carregar o áudio</div>
                 <audio id="audio-3" controls preload="auto"><source id="source-3" src="" type="audio/mpeg"></audio>
             </div>
-            <div class="metronome-section">
-                <div class="metronome-info">Metrônomo<br><span id="metro-label-3" style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">Compasso: 4/4 | 106 BPM</span></div>
-                <button class="btn-metro" id="btn-metro-3" onclick="toggleMetronomo(3)">Iniciar Metrônomo</button>
-            </div>
             <div class="lyrics-container">
                 <div class="lyrics-title">Letra / Cifra</div>
-                <pre class="lyrics-text">Nazareno Central Music
-Tom: G
-[Intro] G G7(4/9) F C/E G
-G G7(4/9) F C/E G
-
-[Primeira Parte]
-G
-Pressionados, Mas não desanimados
-Em                         D
- Perplexos, Mas não desesperados
-            G
-Estamos de pé
-G
-Perseguidos, Mas não abandonados
-Em                       D
- Abatidos, Mas não destruídos
-G
-Estamos de pé
-
-[Refrão]
-
-G                      D
-Não caminhamos Pelo que vemos
-           Am                C
-O que nos move É o que nós cremos
-       G             D
-Nação Santa, somos a igreja
-             F C
-Vivemos por Fé
-            G  G7(4/9) F Am G
-Estamos de pé
-
-[Segunda Parte]
-
-G
-Perseguidos, Mas não abandonados
-Em                       D
- Abatidos, Mas não destruídos
-            G
-Estamos de pé
-
-[Refrão]
-
-         G              D
-Não caminhamos Pelo que vemos
-            Am             C
-O que nos move É o que nós cremos
-       G             D
-Nação Santa, somos a igreja
-             F C
-Vivemos por Fé
-            G
-Estamos de pé
-
-[Ponte]
-
-G                             Dm7
-A perseguição não parou a igreja
-                            F
-O coliseu não parou a igreja
-
-Os leões não pararam
-             C/E
-A igreja do Senhor
-
-G
-O inferno não pode prevalecer
-Dm7
- Vamos avançar
-
-Não vamos parar de crescer
-F
- Ninguém pode parar
-             C/E
-A igreja do Senhor
-
-[Ponte 2]
-
-G                             Dm7
-A perseguição não parou a igreja
-                          F
-O coliseu não parou a igreja
-
-Os leões não pararam
-               Am
-A igreja do Senhor
-G
-O inferno não pode prevalecer
-Dm7
- Vamos avançar
-
-Não vamos parar de crescer
-F
- Ninguém pode parar
-             C/E
-A igreja do Senhor
-
-[Refrão]
-
-         G              D
-Não caminhamos Pelo que vemos
-            Am             C
-O que nos move É o que nós cremos
-       G             D
-Nação Santa, somos a igreja
-             F C
-Vivemos por Fé
-            G
-Estamos de pé
-
-[Ponte]
-
-G                             Dm7
- A perseguição não parou a igreja
-                            F
-O coliseu não parou a igreja
-
-Os leões não pararam
-           Am
-A igreja do Senhor
-G
- O inferno não pode prevalecer
-Dm7
- Vamos avançar
-
-Não vamos parar de crescer
-F
- Ninguém pode parar
-           Am
-A igreja do Senhor
-
-[Ponte]
-
-C/E                           F
-A perseguição não parou a igreja
-F
-O coliseu não parou a igreja
-
-Os leões não pararam
-             Am
-A igreja do Senhor
-G
- O inferno não pode prevalecer
-Dm7
- Vamos avançar
-
-Não vamos parar de crescer
-F
- Ninguém pode parar
-             Am
-A igreja do Senhor
-
-[Final] G G7(4/9) F Am Em Dm F
-C/E G</pre>
+                <pre class="lyrics-text">cifra enviada em PDF</pre>
             </div>
         </div>
 
         <!-- MÚSICA 4 -->
         <div class="song-card" id="musica-4">
-            <h2 class="song-title">4. Teu Povo</h2>
+            <h2 class="song-title">4. Eu vou construir</h2>
             <div class="instruments-grid">
                 <button class="btn-instrument" onclick="selecionarInstrumento(this, 4, 'canto', 'Trilha: Canto / Vocal')">Canto</button>
                 <button class="btn-instrument" onclick="selecionarInstrumento(this, 4, 'violao', 'Trilha: Violão')">Toco violão</button>
+                <button class="btn-instrument" onclick="toggleSubMenu(this, 4, 'cajon')">Toco Cajon/Baixo</button>
                 <button class="btn-instrument" onclick="toggleSubMenu(this, 4, 'teclado')">Toco teclado</button>
                 <button class="btn-instrument" onclick="toggleSubMenu(this, 4, 'guitarra')">Toco guitarra</button>
+            </div>
+            <div class="sub-group" id="submenu-cajon-4">
+                <span>Cajon/Baixo:</span>
+                <button class="btn-sub active" onclick="selecionarSubFaixa(this, 4, 'cajon', 'Trilha: Cajon/Baixo Padrão')">Padrão</button>
+                <button class="btn-sub" onclick="selecionarSubFaixa(this, 4, 'cajon_isolado', 'Trilha: Cajon Isolado')">Cajon isolado</button>
             </div>
             <div class="sub-group" id="submenu-teclado-4">
                 <span>Teclado:</span>
@@ -637,115 +342,26 @@ C/E G</pre>
                 <div class="player-status" id="status-4">Selecione uma opção acima para carregar o áudio</div>
                 <audio id="audio-4" controls preload="auto"><source id="source-4" src="" type="audio/mpeg"></audio>
             </div>
-            <div class="metronome-section">
-                <div class="metronome-info">Metrônomo<br><span id="metro-label-4" style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">Compasso: 4/4 | 137 BPM</span></div>
-                <button class="btn-metro" id="btn-metro-4" onclick="toggleMetronomo(4)">Iniciar Metrônomo</button>
-            </div>
             <div class="lyrics-container">
                 <div class="lyrics-title">Letra / Cifra</div>
-                <pre class="lyrics-text">Canto das Igrejas
-Tom: G
-
-                 Em       D/F#    G
-Somos teu povo, a tua igreja
-        C            Em     D
-Tua luz brilha sobre nós
-                 Em     D/F#    G
-O mesmo corpo, um só Espírito
-C          Em     D
-Um Senhor e Rei
-
-[Segunda Parte]
-
-                     C              Em
-Faça tua vontade através de nós
-                   D/F# G
-Que o teu reino venha
-                          D/F#
-Que o teu reino venha
-
-[Refrão]
-
-             G
-Tu és a luz que brilha sobre a escuridão
-             Em
-Tu és a paz que acalma todo coração
-         C                         Em
-És o pão do faminto, a força do aflito
-    D
-E nós somos teus pés e tuas mãos
-
-( Em  D/F#  G  C  Em  D )
-
-
-[Refrão 2]
-
-             G
-Tua verdade sempre permanecerá
-             Em
-Do teu amor quem poderá nos separar
-       C9                             Em
-És fiel e pra sempre, teu povo sustenta
-        D
-E então o mundo inteiro verá
-                              C
-O poder do grande Rei
-
-( C   G   D/F#  )
-
-
-[Ponte]
-
-C
-  Justiça e paz se encontram
-
-E nasce a alegria
-G
-Este é o Teu reino
-D/F#
-Este é o Teu reino
-
-( Em  D/F#  G )
-
-Ôoo ooo oooo ooo
-( C9  Em  D )
-
-Ooo o oo oô
-
-[Refrão]
-
-             G
-Tu és a luz que brilha sobre a escuridão
-             Em
-Tu és a paz que acalma todo coração
-         C                         Em
-És o pão do faminto, a força do aflito
-    D
-E nós somos teus pés e tuas mãos
-
-[Refrão 2]
-
-             G
-Tua verdade sempre permanecerá
-             Em
-Do teu amor quem poderá nos separar
-       C9                             Em
-És fiel e pra sempre, teu povo sustenta
-        D
-E então o mundo inteiro verá
-                              C
-O poder do grande Rei</pre>
+                <pre class="lyrics-text">cifra enviada em PDF</pre>
             </div>
         </div>
 
         <!-- MÚSICA 5 -->
         <div class="song-card" id="musica-5">
-            <h2 class="song-title">5. Meu Respirar</h2>
+            <h2 class="song-title">5. Preciso de Ti</h2>
             <div class="instruments-grid">
                 <button class="btn-instrument" onclick="selecionarInstrumento(this, 5, 'canto', 'Trilha: Canto / Vocal')">Canto</button>
                 <button class="btn-instrument" onclick="selecionarInstrumento(this, 5, 'violao', 'Trilha: Violão')">Toco violão</button>
+                <button class="btn-instrument" onclick="toggleSubMenu(this, 5, 'cajon')">Toco Cajon/Baixo</button>
                 <button class="btn-instrument" onclick="toggleSubMenu(this, 5, 'teclado')">Toco teclado</button>
                 <button class="btn-instrument" onclick="toggleSubMenu(this, 5, 'guitarra')">Toco guitarra</button>
+            </div>
+            <div class="sub-group" id="submenu-cajon-5">
+                <span>Cajon/Baixo:</span>
+                <button class="btn-sub active" onclick="selecionarSubFaixa(this, 5, 'cajon', 'Trilha: Cajon/Baixo Padrão')">Padrão</button>
+                <button class="btn-sub" onclick="selecionarSubFaixa(this, 5, 'cajon_isolado', 'Trilha: Cajon Isolado')">Cajon isolado</button>
             </div>
             <div class="sub-group" id="submenu-teclado-5">
                 <span>Teclado:</span>
@@ -761,102 +377,22 @@ O poder do grande Rei</pre>
                 <div class="player-status" id="status-5">Selecione uma opção acima para carregar o áudio</div>
                 <audio id="audio-5" controls preload="auto"><source id="source-5" src="" type="audio/mpeg"></audio>
             </div>
-            <div class="metronome-section">
-                <div class="metronome-info">Metrônomo<br><span id="metro-label-5" style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">Compasso: 4/4 | 120 BPM</span></div>
-                <button class="btn-metro" id="btn-metro-5" onclick="toggleMetronomo(5)">Iniciar Metrônomo</button>
-            </div>
             <div class="lyrics-container">
                 <div class="lyrics-title">Letra / Cifra</div>
-                <pre class="lyrics-text">Canto das Igrejas
- 
-Tom: A
- 
-​[Intro] D  E  D  E  D  E  D  E   A
- 
-​[Primeira Parte]
- 
-​A2                      D2
-​   Este é o meu respirar
-​A2                     D2
-​   Este é o meu respirar
-​F#m     A/C#      D
-​   Teu Santo Espírito
-​                         E4
-​Vivendo     em mim
- 
-​A2            D2
-​   E este é o meu pão
-​A2            D2
-​   E este é o meu pão
-​​F#m  E       D 
-​   Tua   vontade
-​                     E4  E
-​Feita     em mim
- 
-​[Refrão]
- 
-​  A2  E/G#  F#m 
-​E eu
-​                D2             Bm
-​Eu nada sou sem Ti
-​   A2  E/G#  F#m 
-​E eu
-​                 D2              E
-​Perdido estou sem Ti
- 
-​[riff] D  E</pre>
+                <pre class="lyrics-text">cifra enviada em PDF</pre>
             </div>
         </div>
 
     </div>
 
     <script>
-        // MAPA DE LINKS DE ÁUDIO
+        // MAPA DE LINKS DE ÁUDIO PARA AS 5 MÚSICAS
         const audiosMap = {
-            1: {
-                canto: 'https://ia601804.us.archive.org/1/items/firmeza-na-fe-ipalpha-musica-teclado-isolado/Firmeza%20na%20Fé%20IPALPHA%20Música%20-%20voz.wav',
-                violao: 'https://ia601804.us.archive.org/1/items/firmeza-na-fe-ipalpha-musica-teclado-isolado/Firmeza%20na%20Fé%20IPALPHA%20Música%20-%20violao.wav',
-                teclado: 'https://ia601804.us.archive.org/1/items/firmeza-na-fe-ipalpha-musica-teclado-isolado/Firmeza%20na%20Fé%20IPALPHA%20Música%20-%20teclado.wav',
-                teclado_isolado: 'https://ia601804.us.archive.org/1/items/firmeza-na-fe-ipalpha-musica-teclado-isolado/Firmeza%20na%20Fé%20IPALPHA%20Música%20-%20teclado%20isolado.wav',
-                guitarra: 'https://ia601804.us.archive.org/1/items/firmeza-na-fe-ipalpha-musica-teclado-isolado/Firmeza%20na%20Fé%20IPALPHA%20Música%20-%20guitarra.wav',
-                guitarra_isolado: 'https://archive.org/download/firmeza-na-fe-ipalpha-musica-teclado-isolado/Firmeza%20na%20Fé%20IPALPHA%20Música%20-%20guitarra%20isolada.wav'
-            },
-            2: { canto: 'https://ia903102.us.archive.org/29/items/castelo-forte-ipalpha-musica-teclado-isolado/Castelo%20Forte%20IPALPHA%20Música%20-%20voz.wav',
-                violao: 'https://ia903102.us.archive.org/29/items/castelo-forte-ipalpha-musica-teclado-isolado/Castelo%20Forte%20IPALPHA%20Música%20-%20violao.wav',
-                teclado: 'https://ia903102.us.archive.org/29/items/castelo-forte-ipalpha-musica-teclado-isolado/Castelo%20Forte%20IPALPHA%20Música%20-%20teclado.wav',
-                teclado_isolado: 'https://ia903102.us.archive.org/29/items/castelo-forte-ipalpha-musica-teclado-isolado/Castelo%20Forte%20IPALPHA%20Música%20-%20teclado%20isolado.wav',
-                guitarra: 'https://ia903102.us.archive.org/29/items/castelo-forte-ipalpha-musica-teclado-isolado/Castelo%20Forte%20IPALPHA%20Música%20-%20guitarra.wav',
-                guitarra_isolado: 'https://ia903102.us.archive.org/29/items/castelo-forte-ipalpha-musica-teclado-isolado/Castelo%20Forte%20IPALPHA%20Música%20-%20guitarra%20e%20violao%20isolado.wav' },
-
-            3: { canto: 'https://ia600707.us.archive.org/28/items/estamos-de-pe-ao-vivo-nazareno-central-music-diego-perensin-g-major-bpm-106_202610/Estamos%20De%20Pé%20%28Ao%20Vivo%29%20-%20playback.wav',
-                violao: 'https://ia600707.us.archive.org/28/items/estamos-de-pe-ao-vivo-nazareno-central-music-diego-perensin-g-major-bpm-106_202610/Estamos%20De%20Pé%20%28Ao%20Vivo%29%20-%20playback.wav',
-                teclado: 'https://ia600707.us.archive.org/28/items/estamos-de-pe-ao-vivo-nazareno-central-music-diego-perensin-g-major-bpm-106_202610/Estamos%20De%20Pé%20%28Ao%20Vivo%29%20-%20playback.wav',
-                teclado_isolado: 'https://ia600707.us.archive.org/28/items/estamos-de-pe-ao-vivo-nazareno-central-music-diego-perensin-g-major-bpm-106_202610/Estamos%20De%20Pé%20%28Ao%20Vivo%29%20-%20playback.wav',
-                guitarra: 'https://ia600707.us.archive.org/28/items/estamos-de-pe-ao-vivo-nazareno-central-music-diego-perensin-g-major-bpm-106_202610/Estamos%20De%20Pé%20%28Ao%20Vivo%29%20-%20playback.wav',
-                guitarra_isolado: 'https://ia600707.us.archive.org/28/items/estamos-de-pe-ao-vivo-nazareno-central-music-diego-perensin-g-major-bpm-106_202610/Estamos%20De%20Pé%20%28Ao%20Vivo%29%20-%20playback.wav' },
-
-            4: { canto: 'https://ia903108.us.archive.org/29/items/teu-povo-teclado/TEU%20POVO%20-%20voz.wav',
-                violao: 'https://ia903108.us.archive.org/29/items/teu-povo-teclado/TEU%20POVO%20-%20guitarra%20e%20violão.wav',
-                teclado: 'https://ia903108.us.archive.org/29/items/teu-povo-teclado/TEU%20POVO%20-%20teclado.wav',
-                teclado_isolado: 'https://ia903108.us.archive.org/29/items/teu-povo-teclado/TEU%20POVO%20-%20teclado%20isolado.wav',
-                guitarra: 'https://ia903108.us.archive.org/29/items/teu-povo-teclado/TEU%20POVO%20-%20guitarra%20e%20violão.wav',
-                guitarra_isolado: 'https://ia903108.us.archive.org/29/items/teu-povo-teclado/TEU%20POVO%20-%20guitarra%20isolada.wav' },
-
-            5: { canto: 'https://ia600406.us.archive.org/23/items/meu-respirar-guitarra-e-violao/Meu%20Respirar%20-%20Vineyard%20Piratininga%20%28Clipe%20Oficial%29%20-%20voz.wav',
-                violao: 'https://ia600406.us.archive.org/23/items/meu-respirar-guitarra-e-violao/Meu%20Respirar%20-%20guitarra%20e%20violao.wav',
-                teclado: 'https://ia600406.us.archive.org/23/items/meu-respirar-guitarra-e-violao/Meu%20Respirar%20-%20teclado.wav',
-                teclado_isolado: 'https://ia600406.us.archive.org/23/items/meu-respirar-guitarra-e-violao/Meu%20Respirar%20-%20teclado%20isolado.wav',
-                guitarra: 'https://ia600406.us.archive.org/23/items/meu-respirar-guitarra-e-violao/Meu%20Respirar%20-%20guitarra%20e%20violao.wav',
-                guitarra_isolado: 'https://ia600406.us.archive.org/23/items/meu-respirar-guitarra-e-violao/Meu%20Respirar%20-%20guitarra%20isolada.wav' }
-        };
-
-        // CONFIGURAÇÕES CORRETAS EXATAMENTE CONFORME SOLICITADO AGORA
-        const metronomeConfigs = {
-            1: { bpm: 80,  beatsPerMeasure: 3 }, // 1: 80 bpm 3/4
-            2: { bpm: 120, beatsPerMeasure: 4 }, // 2: 120 bpm 4/4
-            3: { bpm: 106, beatsPerMeasure: 4 }, // 3: 106 bpm 4/4
-            4: { bpm: 137, beatsPerMeasure: 4 }, // 4: 137 bpm 4/4
-            5: { bpm: 120, beatsPerMeasure: 4 }  // 5: 120 bpm 4/4
+            1: { canto: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Jesus_em_tua_presenca%20-%20sem%20voz.wav', violao: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Jesus_em_tua_presenca%20-%20sem%20guitarra.wav', cajon: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Jesus_em_tua_presenca%20sem%20bateria.wav', cajon_isolado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Jesus_em_tua_presenca_bateria_is.wav', teclado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Jesus_em_tua_presenca%20-%20sem%20teclado.wav', teclado_isolado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Jesus_em_tua_presenca%20-%20teclado%20isolado.wav', guitarra: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Jesus_em_tua_presenca%20-%20sem%20guitarra.wav', guitarra_isolado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Jesus_em_tua_presenca%20guitarra%20isolada.wav' },
+            2: { canto: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Eu%20Te%20Quero%20-%20sem%20voz.wav', violao: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Eu%20Te%20Quero%20-%20sem%20guitarra.wav', cajon: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Eu%20Te%20Quero%20sem%20bateria.wav', cajon_isolado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Eu%20Te%20Quero%20bateria%20isolada.wav', teclado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Eu%20Te%20Quero%20-%20sem%20teclado.wav', teclado_isolado: '', guitarra: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Eu%20Te%20Quero%20-%20sem%20guitarra.wav', guitarra_isolado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Eu%20Te%20Quero%20-%20guitarra%20isolada.wav' },
+            3: { canto: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/atos%202%20-%20sem%20voz.wav', violao: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/atos%202%20sem%20guitarra.wav', cajon: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/atos%202%20-%20sem%20bateria.wav', cajon_isolado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/atos%202%20-%20bateria%20isolada.wav', teclado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/atos%202%20sem%20teclado.wav', teclado_isolado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/atos%202%20teclado%20isolado.wav', guitarra: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/atos%202%20sem%20guitarra.wav', guitarra_isolado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/atos%202%20guitarra%20isolada.wav' },
+            4: { canto: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Eu%20Vou%20Construir%20_%20ibab%20celebra%C3%A7%C3%A3o%20sem%20voz.wav', violao: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Eu%20Vou%20Construir%20_%20ibab%20celebra%C3%A7%C3%A3o%20sem%20guitarra.wav', cajon: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Eu%20Vou%20Construir%20_%20ibab%20celebra%C3%A7%C3%A3o%20sem%20bateria.wav', cajon_isolado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Eu%20Vou%20Construir%20_%20ibab%20celebra%C3%A7%C3%A3o%20bateria%20isolada.wav', teclado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Eu%20Vou%20Construir%20_%20ibab%20celebra%C3%A7%C3%A3o%20sem%20teclado.wav', teclado_isolado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Eu%20Vou%20Construir%20_%20ibab%20celebra%C3%A7%C3%A3o%20teclado%20isolado.wav', guitarra: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Eu%20Vou%20Construir%20_%20ibab%20celebra%C3%A7%C3%A3o%20sem%20guitarra.wav', guitarra_isolado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Eu%20Vou%20Construir%20_%20ibab%20celebra%C3%A7%C3%A3o%20guitarra%20isolada.wav' },
+            5: { canto: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Preciso%20de%20Ti%20%28Ao%20Vivo%29%20sem%20voz.wav', violao: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Preciso%20de%20Ti%20%28Ao%20Vivo%29%20sem%20guitarra.wav', cajon: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Preciso%20de%20Ti%20%28Ao%20Vivo%29%20sem%20bateria.wav', cajon_isolado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Preciso%20de%20Ti%20%28Ao%20Vivo%29%20bateria%20isolada.wav', teclado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Preciso%20de%20Ti%20%28Ao%20Vivo%29%20sem%20teclado.wav', teclado_isolado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Preciso%20de%20Ti%20%28Ao%20Vivo%29%20teclado%20isolado.wav', guitarra: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Preciso%20de%20Ti%20%28Ao%20Vivo%29%20sem%20guitarra.wav', guitarra_isolado: 'https://archive.org/download/preciso-de-ti-ao-vivo-teclado-isolado/Preciso%20de%20Ti%20%28Ao%20Vivo%29%20guitarra%20isolada.wav' }
         };
 
         function selecionarInstrumento(botaoClicado, numMusica, instrumento, nomeExibicao) {
@@ -900,73 +436,6 @@ Tom: A
             audioPlayer.pause();
             audioPlayer.load();
             statusElement.textContent = nomeExibicao + " - Pronto para reproduzir";
-        }
-
-        // LÓGICA DO METRÔNOMO
-        const metroState = {};
-
-        function toggleMetronomo(numMusica) {
-            const btn = document.getElementById(`btn-metro-${numMusica}`);
-            
-            if (metroState[numMusica] && metroState[numMusica].rodando) {
-                pararMetronomo(numMusica);
-                btn.textContent = "Iniciar Metrônomo";
-                btn.classList.remove('active');
-            } else {
-                iniciarMetronomo(numMusica);
-                btn.textContent = "Parar Metrônomo";
-                btn.classList.add('active');
-            }
-        }
-
-        function iniciarMetronomo(numMusica) {
-            const config = metronomeConfigs[numMusica];
-            const intervalo = (60 / config.bpm) * 1000;
-            
-            metroState[numMusica] = {
-                rodando: true,
-                currentBeat: 0,
-                timer: null
-            };
-            
-            tocarClick(true);
-            metroState[numMusica].currentBeat = 1;
-            
-            metroState[numMusica].timer = setInterval(() => {
-                const isFirstBeat = (metroState[numMusica].currentBeat === 0);
-                tocarClick(isFirstBeat);
-                
-                metroState[numMusica].currentBeat = (metroState[numMusica].currentBeat + 1) % config.beatsPerMeasure;
-            }, intervalo);
-        }
-
-        function pararMetronomo(numMusica) {
-            if (metroState[numMusica]) {
-                clearInterval(metroState[numMusica].timer);
-                metroState[numMusica].rodando = false;
-            }
-        }
-
-        function tocarClick(isFirstBeat) {
-            try {
-                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = audioCtx.createOscillator();
-                const envelope = audioCtx.createGain();
-                
-                osc.type = 'sine';
-                osc.frequency.value = isFirstBeat ? 1200 : 800;
-                
-                envelope.gain.setValueAtTime(isFirstBeat ? 1.2 : 0.7, audioCtx.currentTime);
-                envelope.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
-                
-                osc.connect(envelope);
-                envelope.connect(audioCtx.destination);
-                
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.05);
-            } catch (e) {
-                console.log("Áudio do metrônomo aguardando interação.");
-            }
         }
     </script>
 </body>
