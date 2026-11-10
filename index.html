@@ -32,38 +32,10 @@
 
         .container { width: 100%; max-width: 700px; }
 
-        header { text-align: center; margin-bottom: 20px; }
+        header { text-align: center; margin-bottom: 30px; }
         header h1 { color: var(--primary-color); margin-bottom: 5px; }
         header p { color: var(--text-muted); font-size: 0.95rem; margin-top: 0; }
 
-        /* Barra de ferramentas */
-        .toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            justify-content: center;
-            margin-bottom: 25px;
-        }
-
-        .btn {
-            background-color: #2c2c2c;
-            color: var(--text-main);
-            border: 1px solid #3a3a3a;
-            padding: 9px 14px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: all 0.2s ease;
-        }
-        .btn:hover { background-color: #383838; }
-        .btn.primary { background-color: var(--primary-color); color: #121212; border-color: var(--primary-color); }
-        .btn.primary:hover { filter: brightness(1.1); }
-        .btn.danger { color: var(--danger); border-color: #4a2a30; }
-        .btn.danger:hover { background-color: #2e1a1e; }
-        .btn.small { padding: 6px 10px; font-size: 0.8rem; }
-
-        /* Cartão da música */
         .song-card {
             background-color: var(--card-bg);
             border-radius: 12px;
@@ -73,17 +45,13 @@
             border: 1px solid var(--border);
         }
 
-        .song-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
+        .song-title {
+            font-size: 1.4rem;
+            margin: 0 0 15px;
+            color: #ffffff;
             border-bottom: 2px solid var(--border);
             padding-bottom: 10px;
-            margin-bottom: 15px;
         }
-
-        .song-title { font-size: 1.4rem; margin: 0; color: #ffffff; }
 
         .instruments-grid {
             display: grid;
@@ -163,78 +131,6 @@
         .player-status.warn { color: var(--danger); }
         audio { width: 100%; outline: none; }
 
-        /* Painel de edição de links */
-        .edit-panel {
-            display: none;
-            margin-top: 15px;
-            background: #161616;
-            border: 1px solid #333;
-            border-radius: 8px;
-            padding: 15px;
-        }
-        .edit-panel.show { display: block; }
-
-        .edit-panel h3 {
-            margin: 0 0 12px;
-            font-size: 1rem;
-            color: var(--primary-color);
-        }
-
-        .field-group {
-            border-top: 1px solid #262626;
-            padding-top: 10px;
-            margin-top: 10px;
-        }
-        .field-group-title {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-            font-weight: bold;
-            margin-bottom: 6px;
-        }
-
-        .field { margin-bottom: 8px; }
-        .field label {
-            display: block;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
-        .field input {
-            width: 100%;
-            background: #222;
-            border: 1px solid #3a3a3a;
-            border-radius: 6px;
-            color: var(--text-main);
-            padding: 8px 10px;
-            font-size: 0.85rem;
-            font-family: inherit;
-        }
-        .field input:focus { outline: none; border-color: var(--primary-color); }
-
-        .edit-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 14px;
-        }
-        .edit-actions .spacer { flex: 1; }
-
-        .empty {
-            text-align: center;
-            color: var(--text-muted);
-            padding: 40px 20px;
-            border: 1px dashed #333;
-            border-radius: 12px;
-        }
-
-        .hint {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            margin: 0 0 10px;
-        }
-
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #121212; }
         ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
@@ -248,21 +144,13 @@
             <p>Selecione seu instrumento para ensaiar com a trilha dedicada</p>
         </header>
 
-        <div class="toolbar">
-            <button class="btn primary" id="btn-adicionar">+ Adicionar música</button>
-            <button class="btn" id="btn-exportar">Exportar repertório</button>
-            <button class="btn" id="btn-importar">Importar repertório</button>
-            <input type="file" id="input-importar" accept=".json,application/json" hidden>
-        </div>
-
         <div id="lista-musicas"></div>
     </div>
 
     <script>
         /* =====================================================================
-           REPERTÓRIO INICIAL (opcional)
-           Você pode deixar vazio e cadastrar tudo pela tela ("Editar links"),
-           ou preencher aqui para que já apareça para todos que abrirem a página.
+           REPERTÓRIO
+           Para adicionar, remover ou trocar músicas, edite esta lista.
            Estrutura de cada música:
              { nome: '...', links: {
                  canto: '',
@@ -271,7 +159,7 @@
                  baixo: '',   baixo_isolado: ''
              } }
            ===================================================================== */
-        const REPERTORIO_INICIAL = [
+        const REPERTORIO = [
             {
                 nome: 'Vim para adorar-te',
                 links: {
@@ -341,124 +229,49 @@
             { id: 'cajon',  botao: 'Toco cajon',       nome: 'Cajon',       faixas: [ { chave: 'cajon',  rotulo: 'Padrão' }, { chave: 'cajon_isolado',  rotulo: 'Cajon isolado' } ] },
             { id: 'baixo',  botao: 'Toco contrabaixo', nome: 'Contrabaixo', faixas: [ { chave: 'baixo',  rotulo: 'Padrão' }, { chave: 'baixo_isolado',  rotulo: 'Contrabaixo isolado' } ] }
         ];
-        const CHAVES = INSTRUMENTOS.flatMap(i => i.faixas.map(f => f.chave));
-
-        const STORAGE_KEY = 'repertorio-ensaio-v3';
-        let repertorio = carregar();
-
-        /* ---------- Persistência ---------- */
-        function novaMusica(nome = 'Nova música') {
-            const links = {};
-            CHAVES.forEach(c => links[c] = '');
-            return { id: 'm' + Date.now() + Math.random().toString(36).slice(2, 7), nome, links };
-        }
-
-        function normalizar(lista) {
-            if (!Array.isArray(lista)) return [];
-            return lista.map(m => {
-                const base = novaMusica(String(m.nome || 'Sem nome'));
-                if (m.id) base.id = String(m.id);
-                CHAVES.forEach(c => base.links[c] = String((m.links && m.links[c]) || ''));
-                return base;
-            });
-        }
-
-        function carregar() {
-            try {
-                const salvo = localStorage.getItem(STORAGE_KEY);
-                if (salvo) return normalizar(JSON.parse(salvo));
-            } catch (e) { /* armazenamento indisponível */ }
-            return normalizar(REPERTORIO_INICIAL);
-        }
-
-        function salvar() {
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(repertorio)); } catch (e) { /* ignora */ }
-        }
 
         /* Converte links comuns de compartilhamento em links de reprodução direta */
         function linkDireto(url) {
             url = (url || '').trim();
             if (!url) return '';
-            // Google Drive: /file/d/ID/view  ou  open?id=ID
-            let m = url.match(/drive\.google\.com\/file\/d\/([^/?#]+)/) || url.match(/drive\.google\.com\/open\?id=([^&#]+)/);
+            const m = url.match(/drive\.google\.com\/file\/d\/([^/?#]+)/) || url.match(/drive\.google\.com\/open\?id=([^&#]+)/);
             if (m) return `https://drive.google.com/uc?export=download&id=${m[1]}`;
-            // Dropbox: troca dl=0 por raw=1
             if (/dropbox\.com/.test(url)) {
-                return url.replace(/([?&])dl=0/, '$1raw=1').replace(/([?&])dl=1/, '$1raw=1') + (/[?&](raw|dl)=/.test(url) ? '' : (url.includes('?') ? '&raw=1' : '?raw=1'));
+                if (/[?&]dl=[01]/.test(url)) return url.replace(/([?&])dl=[01]/, '$1raw=1');
+                if (!/[?&]raw=1/.test(url)) return url + (url.includes('?') ? '&raw=1' : '?raw=1');
             }
             return url;
         }
 
-        function esc(s) {
-            return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        }
-
-        /* ---------- Renderização ---------- */
+        /* ---------- Montagem da página ---------- */
         function render() {
-            const lista = document.getElementById('lista-musicas');
-            if (!repertorio.length) {
-                lista.innerHTML = `<div class="empty">Nenhuma música cadastrada ainda.<br>Clique em <strong>+ Adicionar música</strong> para começar.</div>`;
-                return;
-            }
-            lista.innerHTML = repertorio.map((m, i) => cardHTML(m, i)).join('');
-        }
+            document.getElementById('lista-musicas').innerHTML = REPERTORIO.map((m, i) => {
+                const botoes = INSTRUMENTOS.map(inst =>
+                    `<button class="btn-instrument" data-acao="instrumento" data-inst="${inst.id}">${inst.botao}</button>`
+                ).join('');
 
-        function cardHTML(m, i) {
-            const botoes = INSTRUMENTOS.map(inst =>
-                `<button class="btn-instrument" data-acao="instrumento" data-inst="${inst.id}">${inst.botao}</button>`
-            ).join('');
+                const submenus = INSTRUMENTOS.filter(inst => inst.faixas.length > 1).map(inst => `
+                    <div class="sub-group" data-submenu="${inst.id}">
+                        <span>${inst.nome}:</span>
+                        ${inst.faixas.map(f => `<button class="btn-sub" data-acao="faixa" data-inst="${inst.id}" data-chave="${f.chave}">${f.rotulo}</button>`).join('')}
+                    </div>`).join('');
 
-            const submenus = INSTRUMENTOS.filter(inst => inst.faixas.length > 1).map(inst => `
-                <div class="sub-group" data-submenu="${inst.id}">
-                    <span>${inst.nome}:</span>
-                    ${inst.faixas.map(f => `<button class="btn-sub" data-acao="faixa" data-inst="${inst.id}" data-chave="${f.chave}">${f.rotulo}</button>`).join('')}
-                </div>`).join('');
-
-            const campos = INSTRUMENTOS.map(inst => `
-                <div class="field-group">
-                    <div class="field-group-title">${inst.nome}</div>
-                    ${inst.faixas.map(f => `
-                        <div class="field">
-                            <label>${inst.faixas.length > 1 ? f.rotulo : 'Trilha para canto'}</label>
-                            <input type="url" data-campo="${f.chave}" placeholder="Cole aqui o link do áudio (MP3/WAV)" value="${esc(m.links[f.chave])}">
-                        </div>`).join('')}
-                </div>`).join('');
-
-            return `
-            <div class="song-card" data-id="${esc(m.id)}">
-                <div class="song-head">
-                    <h2 class="song-title">${i + 1}. ${esc(m.nome)}</h2>
-                    <button class="btn small" data-acao="editar">✏️ Editar links</button>
-                </div>
-                <div class="instruments-grid">${botoes}</div>
-                ${submenus}
-                <div class="player-section">
-                    <div class="player-status">Selecione uma opção acima para carregar o áudio</div>
-                    <audio controls preload="none"></audio>
-                </div>
-                <div class="edit-panel">
-                    <h3>Links da música</h3>
-                    <p class="hint">Links do Google Drive e Dropbox são convertidos automaticamente para reprodução direta.</p>
-                    <div class="field">
-                        <label>Nome da música</label>
-                        <input type="text" data-campo="nome" value="${esc(m.nome)}">
+                return `
+                <div class="song-card" data-index="${i}">
+                    <h2 class="song-title">${i + 1}. ${m.nome}</h2>
+                    <div class="instruments-grid">${botoes}</div>
+                    ${submenus}
+                    <div class="player-section">
+                        <div class="player-status">Selecione uma opção acima para carregar o áudio</div>
+                        <audio controls preload="none"></audio>
                     </div>
-                    ${campos}
-                    <div class="edit-actions">
-                        <button class="btn primary" data-acao="salvar">Salvar</button>
-                        <button class="btn" data-acao="cancelar">Cancelar</button>
-                        <span class="spacer"></span>
-                        <button class="btn small" data-acao="subir" title="Mover para cima">↑</button>
-                        <button class="btn small" data-acao="descer" title="Mover para baixo">↓</button>
-                        <button class="btn danger" data-acao="excluir">Excluir</button>
-                    </div>
-                </div>
-            </div>`;
+                </div>`;
+            }).join('');
         }
 
         /* ---------- Player ---------- */
         function tocar(card, chave, descricao) {
-            const musica = repertorio.find(m => m.id === card.dataset.id);
+            const musica = REPERTORIO[card.dataset.index];
             const audio = card.querySelector('audio');
             const status = card.querySelector('.player-status');
             const url = linkDireto(musica.links[chave]);
@@ -471,7 +284,7 @@
             if (!url) {
                 audio.removeAttribute('src');
                 audio.load();
-                status.textContent = `${descricao} - Link ainda não cadastrado`;
+                status.textContent = `${descricao} - Faixa indisponível`;
                 status.classList.add('warn');
                 return;
             }
@@ -486,7 +299,7 @@
                 status.textContent = `${descricao} - Pronto para reproduzir`;
             };
             audio.onerror = () => {
-                status.textContent = `${descricao} - Não foi possível carregar o áudio. Verifique o link.`;
+                status.textContent = `${descricao} - Não foi possível carregar o áudio`;
                 status.classList.add('warn');
             };
         }
@@ -507,10 +320,8 @@
             const btn = e.target.closest('[data-acao]');
             if (!btn) return;
             const card = btn.closest('.song-card');
-            const idx = repertorio.findIndex(m => m.id === card.dataset.id);
-            const acao = btn.dataset.acao;
 
-            if (acao === 'instrumento') {
+            if (btn.dataset.acao === 'instrumento') {
                 const instId = btn.dataset.inst;
                 const inst = INSTRUMENTOS.find(i => i.id === instId);
                 card.querySelectorAll('.btn-instrument, .btn-sub').forEach(b => b.classList.remove('active'));
@@ -526,99 +337,11 @@
                 tocar(card, chavePadrao, descricaoFaixa(instId, chavePadrao));
             }
 
-            else if (acao === 'faixa') {
-                const sub = btn.closest('.sub-group');
-                sub.querySelectorAll('.btn-sub').forEach(b => b.classList.remove('active'));
+            if (btn.dataset.acao === 'faixa') {
+                btn.closest('.sub-group').querySelectorAll('.btn-sub').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 tocar(card, btn.dataset.chave, descricaoFaixa(btn.dataset.inst, btn.dataset.chave));
             }
-
-            else if (acao === 'editar') {
-                card.querySelector('.edit-panel').classList.toggle('show');
-            }
-
-            else if (acao === 'cancelar') {
-                render();
-            }
-
-            else if (acao === 'salvar') {
-                const m = repertorio[idx];
-                const nome = card.querySelector('[data-campo="nome"]').value.trim();
-                m.nome = nome || 'Sem nome';
-                CHAVES.forEach(c => m.links[c] = card.querySelector(`[data-campo="${c}"]`).value.trim());
-                salvar();
-                render();
-            }
-
-            else if (acao === 'excluir') {
-                if (confirm(`Excluir "${repertorio[idx].nome}" do repertório?`)) {
-                    repertorio.splice(idx, 1);
-                    salvar();
-                    render();
-                }
-            }
-
-            else if (acao === 'subir' || acao === 'descer') {
-                const destino = acao === 'subir' ? idx - 1 : idx + 1;
-                if (destino < 0 || destino >= repertorio.length) return;
-                [repertorio[idx], repertorio[destino]] = [repertorio[destino], repertorio[idx]];
-                salvar();
-                render();
-                // reabre o painel de edição da música movida
-                const movido = document.querySelector(`.song-card[data-id="${CSS.escape(repertorio[destino].id)}"]`);
-                if (movido) {
-                    movido.querySelector('.edit-panel').classList.add('show');
-                    movido.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-            }
-        });
-
-        document.getElementById('btn-adicionar').addEventListener('click', () => {
-            const m = novaMusica();
-            repertorio.push(m);
-            salvar();
-            render();
-            const card = document.querySelector(`.song-card[data-id="${CSS.escape(m.id)}"]`);
-            card.querySelector('.edit-panel').classList.add('show');
-            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            const inputNome = card.querySelector('[data-campo="nome"]');
-            inputNome.focus();
-            inputNome.select();
-        });
-
-        /* Exportar / importar — para levar o repertório a outro aparelho ou compartilhar com a equipe */
-        document.getElementById('btn-exportar').addEventListener('click', () => {
-            const blob = new Blob([JSON.stringify(repertorio, null, 2)], { type: 'application/json' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'repertorio-ensaio.json';
-            a.click();
-            URL.revokeObjectURL(a.href);
-        });
-
-        document.getElementById('btn-importar').addEventListener('click', () => {
-            document.getElementById('input-importar').click();
-        });
-
-        document.getElementById('input-importar').addEventListener('change', e => {
-            const arquivo = e.target.files[0];
-            if (!arquivo) return;
-            const leitor = new FileReader();
-            leitor.onload = () => {
-                try {
-                    const dados = normalizar(JSON.parse(leitor.result));
-                    if (!dados.length) throw new Error('vazio');
-                    if (confirm(`Importar ${dados.length} música(s)? O repertório atual será substituído.`)) {
-                        repertorio = dados;
-                        salvar();
-                        render();
-                    }
-                } catch (err) {
-                    alert('Arquivo inválido. Use um arquivo exportado por esta página.');
-                }
-                e.target.value = '';
-            };
-            leitor.readAsText(arquivo);
         });
 
         render();
