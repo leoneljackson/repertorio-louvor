@@ -1,379 +1,395 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Repertório para Ensaio</title>
-    <style>
-        :root {
-            --bg-color: #121212;
-            --card-bg: #1e1e1e;
-            --primary-color: #bb86fc;
-            --secondary-color: #03dac6;
-            --danger: #cf6679;
-            --aviso: #f2c26b;
-            --text-main: #e0e0e0;
-            --text-muted: #a0a0a0;
-            --border: #2c2c2c;
-        }
-
-        * { box-sizing: border-box; }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        .container { width: 100%; max-width: 700px; }
-
-        header { text-align: center; margin-bottom: 25px; }
-        header h1 { color: var(--primary-color); margin-bottom: 5px; }
-        header p { color: var(--text-muted); font-size: 0.95rem; margin-top: 0; }
-
-        .song-card {
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-            border: 1px solid var(--border);
-        }
-
-        .song-title {
-            font-size: 1.4rem;
-            margin: 0 0 15px;
-            color: #ffffff;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 10px;
-        }
-
-        .instruments-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        .btn-instrument {
-            background-color: #2c2c2c;
-            color: var(--text-main);
-            border: none;
-            padding: 12px 10px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 0.9rem;
-            transition: all 0.2s ease;
-            text-align: center;
-        }
-        .btn-instrument:hover { background-color: #383838; transform: translateY(-2px); }
-        .btn-instrument.active {
-            background-color: var(--primary-color);
-            color: #121212;
-            box-shadow: 0 0 10px rgba(187, 134, 252, 0.4);
-        }
-
-        .sub-group {
-            background: #161616;
-            padding: 10px 12px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            border: 1px dashed #333;
-            display: none;
-            gap: 10px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-        .sub-group.show { display: flex; }
-        .sub-group > span {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: bold;
-            min-width: 80px;
-        }
-
-        .btn-sub {
-            background-color: #262626;
-            color: var(--text-main);
-            border: 1px solid #444;
-            padding: 8px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: all 0.2s ease;
-        }
-        .btn-sub:hover { background-color: #333; }
-        .btn-sub.active {
-            background-color: var(--secondary-color);
-            color: #121212;
-            border-color: var(--secondary-color);
-            font-weight: bold;
-        }
-
-        .obs {
-            flex-basis: 100%;
-            font-size: 0.78rem;
-            color: var(--aviso);
-            background: rgba(242, 194, 107, 0.08);
-            border-left: 3px solid var(--aviso);
-            padding: 6px 10px;
-            border-radius: 4px;
-            line-height: 1.4;
-        }
-
-        .player-section {
-            background: #181818;
-            padding: 15px;
-            border-radius: 8px;
-            text-align: center;
-        }
-        .player-status {
-            font-size: 0.85rem;
-            color: var(--secondary-color);
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-        .player-status.warn { color: var(--danger); }
-        audio { width: 100%; outline: none; }
-
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #121212; }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repertório para Ensaio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool for a church worship team, used at home and at rehearsal
+   IDEA the setlist taped to the stage floor: big order numbers, one song per line
+   PICTURE the setlist itself, with a strip of numbers and names across the blue band
+   COLOUR deep blue band, white page (deep ink at night), one colour per instrument
+   TYPE Barlow Condensed for numbers and titles, Barlow for text
+   LAYOUT blue band with title and setlist strip; one 760px column of songs below; stacks under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1424);--ink:light-dark(#141821,#edf0f6);--mute:light-dark(#596072,#9ba4b7);--linha:light-dark(#e2e5eb,#24304a);--sup:light-dark(#f3f5f9,#131d33);--campo:light-dark(#0b3a7a,#0a2a5a);--neutro:light-dark(#0b3a7a,#8db4ee);--perigo:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Barlow',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--neutro) 70%,transparent);outline-offset:2px}
+.banda{background:var(--campo);color:#fff;padding:clamp(28px,4vw,48px) max(5vw,16px) 0}
+.banda :focus-visible{outline-color:#fff}
+.banda-in{max-width:760px;margin:0 auto}
+.banda h1{margin:0;font:700 clamp(38px,6vw,52px)/1.02 'Barlow Condensed',sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.sub{margin:8px 0 0;color:#cbd8ef;max-width:52ch}
+.setlist{display:flex;overflow-x:auto;margin-top:22px;scrollbar-width:none}
+.sl{flex:none;display:flex;align-items:baseline;gap:8px;max-width:15em;padding:10px 18px 14px 0;margin-right:4px;border:0;border-top:3px solid rgba(255,255,255,.22);background:none;color:#fff;cursor:pointer;font-family:'Barlow Condensed',sans-serif;text-align:left}
+.sl b{font-size:30px;line-height:1}
+.sl span{font-size:17px;color:#cbd8ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl:hover,.sl.aqui{border-top-color:#fff}
+.sl.aqui span{color:#fff}
+.lista{max-width:760px;margin:0 auto;padding:8px max(5vw,16px) 72px}
+.musica{--c:var(--neutro);border-bottom:1px solid var(--linha)}
+.cab{width:100%;display:grid;grid-template-columns:3.4rem minmax(0,1fr) 24px;gap:14px;align-items:center;padding:20px 0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.num{font:700 46px/1 'Barlow Condensed',sans-serif;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.aberta .num{color:var(--c)}
+.nome{display:block;font:600 27px/1.1 'Barlow Condensed',sans-serif;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:4px;font-size:15px;color:var(--mute)}
+.meta .falta{color:var(--perigo)}
+.seta{color:var(--mute);transition:transform .2s}
+.aberta .seta{transform:rotate(180deg)}
+.corpo{display:none;padding:0 0 32px calc(3.4rem + 14px)}
+.aberta .corpo{display:block}
+.pergunta{margin:0 0 8px;font-size:15px;color:var(--mute)}
+.insts{display:flex;flex-wrap:wrap;gap:8px}
+.inst{flex:1 1 9.5em;display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border:1.5px solid var(--linha);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;text-align:left;line-height:1.2}
+.inst i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--ci)}
+.inst:hover{border-color:var(--ci)}
+.inst.ativo{background:var(--ci);border-color:var(--ci);color:#fff}
+.inst.ativo i{background:#fff}
+.faixas{display:inline-flex;flex-wrap:wrap;gap:3px;margin-top:10px;padding:3px;border-radius:11px;background:var(--sup)}
+.faixa{min-height:42px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--mute);font-weight:500;cursor:pointer}
+.faixa.ativo{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--c)}
+.obs{margin:8px 0 0;font-size:14px;color:var(--mute);max-width:60ch}
+.transporte{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 18px 12px 12px;border-radius:16px;background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.play{flex:none;width:54px;height:54px;border-radius:50%;border:0;background:var(--c);color:#fff;display:grid;place-items:center;cursor:pointer}
+.play:disabled{background:var(--linha);color:var(--mute);cursor:default}
+.play .ic-pausa,.tocando .play .ic-play{display:none}
+.tocando .play .ic-pausa{display:block}
+.trilha{flex:1}
+.status{font-weight:600;line-height:1.3}
+.status.aviso{color:var(--perigo)}
+.barra{display:flex;align-items:center;gap:12px;margin-top:4px}
+.pos{flex:1;height:28px;margin:0;accent-color:var(--c);cursor:pointer}
+.pos:disabled{cursor:default}
+.tempo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){
+.cab{grid-template-columns:2.4rem minmax(0,1fr) 22px;gap:10px}
+.num{font-size:36px}
+.nome{font-size:24px}
+.corpo{padding-left:0}
+.inst{flex-basis:40%}
+.faixas{display:flex}
+.faixa{flex:1}
+.transporte{padding-right:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <h1>Repertório para Ensaio</h1>
-            <p>Selecione seu instrumento para ensaiar com a trilha dedicada</p>
-        </header>
-
-        <div id="lista-musicas"></div>
+<header class="banda">
+    <div class="banda-in">
+        <h1>Repertório para ensaio</h1>
+        <p class="sub"><span id="total"></span>. Abra uma música, escolha o seu instrumento e toque junto com a trilha.</p>
+        <nav class="setlist" id="setlist" aria-label="Ordem das músicas"></nav>
     </div>
+</header>
 
-    <script>
-    {
-        /* =====================================================================
-           REPERTÓRIO
-           Cole o link de cada trilha entre as aspas.
-             canto
-             violao, violao_isolado      (violão e guitarra juntos)
-             baixo,  baixo_isolado
-             cajon,  cajon_isolado
-             teclado, teclado_isolado
-           ===================================================================== */
-        const REPERTORIO = [
-            {
-                nome: 'Muitos virão de Louvar',
-                links: {
-                    canto:           'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_sem_voz.mp3',
-                    violao:          'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_sem_guitarra.mp3',
-                    violao_isolado:  'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_guitarra_isolado.mp3',
-                    baixo:           'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_sem_baixo.mp3',
-                    baixo_isolado:   'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_baixo_isolado.mp3',
-                    cajon:           'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria.mp3',
-                    cajon_isolado:   'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_bateria_isolado.mp3',
-                    teclado:         'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_sem_teclado.mp3',
-                    teclado_isolado: 'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_teclado_isolado.mp3'
-                }
-            },
-            {
-                nome: 'Vem, esta é a hora da adoração',
-                links: {
-                    canto:           'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_sem_voz.mp3',
-                    violao:          'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_sem_violaoguitarra.mp3',
-                    violao_isolado:  'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_violaoguitarra_isolado.mp3',
-                    baixo:           'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_sem_baixo.mp3',
-                    baixo_isolado:   'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_baixo_isolado.mp3',
-                    cajon:           'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_sem_bateria.mp3',
-                    cajon_isolado:   'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_bateria_isolada.mp3',
-                    teclado:         'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_sem_teclado.mp3',
-                    teclado_isolado: 'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_teclado%20isolado.mp3'
-                }
-            },
-            {
-                nome: 'Nosso Deus é poderoso',
-                links: {
-                    canto:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_sem_voz.mp3',
-                    violao:          'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_sem_violao.mp3',
-                    violao_isolado:  'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_violao_isolado.mp3',
-                    baixo:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_sem_baixo.mp3',
-                    baixo_isolado:   'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_baixo_isolado.mp3',
-                    cajon:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_sem_bateria.mp3',
-                    cajon_isolado:   'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_bateria_isolado.mp3',
-                    teclado:         '',
-                    teclado_isolado: ''
-                }
-            },
-            {
-                nome: 'Aclame ao Senhor',
-                links: {
-                    canto:           'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_sem_voz.mp3',
-                    violao:          'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_sem_violaoguitarra.mp3',
-                    violao_isolado:  'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_violaoguitarra_isolado.mp3',
-                    baixo:           'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_sem_baixo.mp3',
-                    baixo_isolado:   'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_baixo_isolado.mp3',
-                    cajon:           'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_sem_bateria.mp3',
-                    cajon_isolado:   'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_bateria_isolado.mp3',
-                    teclado:         'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_sem_teclado.mp3',
-                    teclado_isolado: 'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_teclado_isolado.mp3'
-                }
-            },
-            {
-                nome: 'Atos 2',
-                links: {
-                    canto:           'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_sem_voz.mp3',
-                    violao:          'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_sem_violaoguitarra.mp3',
-                    violao_isolado:  'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_violaoguitarra_isolado.mp3',
-                    baixo:           'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_sem_baixo.mp3',
-                    baixo_isolado:   'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_baixo_isolado.mp3',
-                    cajon:           'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria.mp3',
-                    cajon_isolado:   'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_bateria_isolado.mp3',
-                    teclado:         'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_sem_teclado.mp3',
-                    teclado_isolado: 'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_teclado_isolado.mp3'
-                }
+<main class="lista" id="lista-musicas"></main>
+
+<script>
+{
+    /* =====================================================================
+       REPERTÓRIO
+       Cole o link de cada trilha entre as aspas.
+         canto
+         violao, violao_isolado      (violão e guitarra juntos)
+         baixo,  baixo_isolado
+         cajon,  cajon_isolado
+         teclado, teclado_isolado
+       ===================================================================== */
+    const REPERTORIO = [
+        {
+            nome: 'Muitos virão de Louvar',
+            links: {
+                canto:           'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_sem_voz.mp3',
+                violao:          'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_sem_guitarra.mp3',
+                violao_isolado:  'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_guitarra_isolado.mp3',
+                baixo:           'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_sem_baixo.mp3',
+                baixo_isolado:   'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_baixo_isolado.mp3',
+                cajon:           'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria.mp3',
+                cajon_isolado:   'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_bateria_isolado.mp3',
+                teclado:         'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_sem_teclado.mp3',
+                teclado_isolado: 'https://archive.org/download/ibab_celebrao_-_muito_viro_te_louvar_sem_bateria/ibab_celebrao_-_muito_viro_te_louvar_teclado_isolado.mp3'
             }
-        ];
-
-        const OBS_VIOLAO = 'Observação: não foi possível separar o violão da guitarra nestas trilhas, por isso os dois ficaram juntos.';
-
-        /* Estrutura dos instrumentos e faixas */
-        const INSTRUMENTOS = [
-            { id: 'canto',   botao: 'Canto',                nome: 'Canto',           faixas: [ { chave: 'canto',   rotulo: 'Canto / Vocal' } ] },
-            { id: 'violao',  botao: 'Toco violão/guitarra', nome: 'Violão/Guitarra', obs: OBS_VIOLAO,
-              faixas: [ { chave: 'violao',  rotulo: 'Padrão' }, { chave: 'violao_isolado',  rotulo: 'Violão/Guitarra isolados' } ] },
-            { id: 'baixo',   botao: 'Toco contrabaixo',     nome: 'Contrabaixo',     faixas: [ { chave: 'baixo',   rotulo: 'Padrão' }, { chave: 'baixo_isolado',   rotulo: 'Contrabaixo isolado' } ] },
-            { id: 'cajon',   botao: 'Toco cajon',           nome: 'Cajon',           faixas: [ { chave: 'cajon',   rotulo: 'Padrão' }, { chave: 'cajon_isolado',   rotulo: 'Cajon isolado' } ] },
-            { id: 'teclado', botao: 'Toco teclado',         nome: 'Teclado',         faixas: [ { chave: 'teclado', rotulo: 'Padrão' }, { chave: 'teclado_isolado', rotulo: 'Teclado isolado' } ] }
-        ];
-
-        /* Converte links comuns de compartilhamento em links de reprodução direta */
-        function linkDireto(url) {
-            url = (url || '').trim();
-            if (!url) return '';
-            const m = url.match(/drive\.google\.com\/file\/d\/([^/?#]+)/) || url.match(/drive\.google\.com\/open\?id=([^&#]+)/);
-            if (m) return `https://drive.google.com/uc?export=download&id=${m[1]}`;
-            if (/dropbox\.com/.test(url)) {
-                return url.replace(/([?&])dl=[01]/, '$1raw=1') + (/[?&](raw|dl)=/.test(url) ? '' : (url.includes('?') ? '&raw=1' : '?raw=1'));
+        },
+        {
+            nome: 'Vem, esta é a hora da adoração',
+            links: {
+                canto:           'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_sem_voz.mp3',
+                violao:          'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_sem_violaoguitarra.mp3',
+                violao_isolado:  'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_violaoguitarra_isolado.mp3',
+                baixo:           'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_sem_baixo.mp3',
+                baixo_isolado:   'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_baixo_isolado.mp3',
+                cajon:           'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_sem_bateria.mp3',
+                cajon_isolado:   'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_bateria_isolada.mp3',
+                teclado:         'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_sem_teclado.mp3',
+                teclado_isolado: 'https://archive.org/download/isaias_saad_-_bondade_de_deus_sem_bateria/vineyard_-_vem_esta_a_hora_teclado%20isolado.mp3'
             }
-            return url;
-        }
-
-        function esc(s) {
-            return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        }
-
-        /* ---------- Renderização ---------- */
-        function cardHTML(m, i) {
-            const botoes = INSTRUMENTOS.map(inst =>
-                `<button class="btn-instrument" data-acao="instrumento" data-inst="${inst.id}">${inst.botao}</button>`
-            ).join('');
-
-            const submenus = INSTRUMENTOS.filter(inst => inst.faixas.length > 1).map(inst => `
-                <div class="sub-group" data-submenu="${inst.id}">
-                    <span>${inst.nome}:</span>
-                    ${inst.faixas.map(f => `<button class="btn-sub" data-acao="faixa" data-inst="${inst.id}" data-chave="${f.chave}">${f.rotulo}</button>`).join('')}
-                    ${inst.obs ? `<div class="obs">${esc(inst.obs)}</div>` : ''}
-                </div>`).join('');
-
-            return `
-            <div class="song-card" data-indice="${i}">
-                <h2 class="song-title">${i + 1}. ${esc(m.nome)}</h2>
-                <div class="instruments-grid">${botoes}</div>
-                ${submenus}
-                <div class="player-section">
-                    <div class="player-status">Selecione uma opção acima para carregar o áudio</div>
-                    <audio controls preload="none"></audio>
-                </div>
-            </div>`;
-        }
-
-        document.getElementById('lista-musicas').innerHTML = REPERTORIO.map(cardHTML).join('');
-
-        /* ---------- Player ---------- */
-        function tocar(card, chave, descricao) {
-            const musica = REPERTORIO[+card.dataset.indice];
-            const audio = card.querySelector('audio');
-            const status = card.querySelector('.player-status');
-            const url = linkDireto(musica.links[chave]);
-
-            // Mantém a posição e o estado de reprodução ao trocar de faixa
-            const tempo = audio.currentTime;
-            const tocando = !audio.paused;
-
-            audio.pause();
-            if (!url) {
-                audio.removeAttribute('src');
-                audio.load();
-                status.textContent = `${descricao} - Link ainda não cadastrado`;
-                status.classList.add('warn');
-                return;
+        },
+        {
+            nome: 'Nosso Deus é poderoso',
+            links: {
+                canto:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_sem_voz.mp3',
+                violao:          'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_sem_violao.mp3',
+                violao_isolado:  'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_violao_isolado.mp3',
+                baixo:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_sem_baixo.mp3',
+                baixo_isolado:   'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_baixo_isolado.mp3',
+                cajon:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_sem_bateria.mp3',
+                cajon_isolado:   'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_bateria_isolado.mp3',
+                teclado:         '',
+                teclado_isolado: ''
             }
-
-            status.classList.remove('warn');
-            status.textContent = `${descricao} - Carregando...`;
-            audio.src = url;
-            audio.load();
-            audio.onloadedmetadata = () => {
-                if (tempo && tempo < audio.duration) audio.currentTime = tempo;
-                if (tocando) audio.play().catch(() => {});
-                status.textContent = `${descricao} - Pronto para reproduzir`;
-            };
-            audio.onerror = () => {
-                status.textContent = `${descricao} - Não foi possível carregar o áudio. Verifique o link.`;
-                status.classList.add('warn');
-            };
-        }
-
-        function descricaoFaixa(instId, chave) {
-            const inst = INSTRUMENTOS.find(i => i.id === instId);
-            const faixa = inst.faixas.find(f => f.chave === chave);
-            return inst.faixas.length > 1 ? `Trilha: ${inst.nome} - ${faixa.rotulo}` : `Trilha: ${faixa.rotulo}`;
-        }
-
-        /* Toca apenas uma música por vez */
-        document.addEventListener('play', e => {
-            document.querySelectorAll('audio').forEach(a => { if (a !== e.target) a.pause(); });
-        }, true);
-
-        /* ---------- Eventos ---------- */
-        document.getElementById('lista-musicas').addEventListener('click', e => {
-            const btn = e.target.closest('[data-acao]');
-            if (!btn) return;
-            const card = btn.closest('.song-card');
-
-            if (btn.dataset.acao === 'instrumento') {
-                const instId = btn.dataset.inst;
-                const inst = INSTRUMENTOS.find(i => i.id === instId);
-                card.querySelectorAll('.btn-instrument, .btn-sub').forEach(b => b.classList.remove('active'));
-                card.querySelectorAll('.sub-group').forEach(s => s.classList.remove('show'));
-                btn.classList.add('active');
-
-                const chavePadrao = inst.faixas[0].chave;
-                const sub = card.querySelector(`[data-submenu="${instId}"]`);
-                if (sub) {
-                    sub.classList.add('show');
-                    sub.querySelector(`[data-chave="${chavePadrao}"]`).classList.add('active');
-                }
-                tocar(card, chavePadrao, descricaoFaixa(instId, chavePadrao));
+        },
+        {
+            nome: 'Aclame ao Senhor',
+            links: {
+                canto:           'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_sem_voz.mp3',
+                violao:          'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_sem_violaoguitarra.mp3',
+                violao_isolado:  'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_violaoguitarra_isolado.mp3',
+                baixo:           'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_sem_baixo.mp3',
+                baixo_isolado:   'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_baixo_isolado.mp3',
+                cajon:           'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_sem_bateria.mp3',
+                cajon_isolado:   'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_bateria_isolado.mp3',
+                teclado:         'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_sem_teclado.mp3',
+                teclado_isolado: 'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/aclame_ao_senhor_-_ibab_celebrao_teclado_isolado.mp3'
             }
-
-            else if (btn.dataset.acao === 'faixa') {
-                const sub = btn.closest('.sub-group');
-                sub.querySelectorAll('.btn-sub').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                tocar(card, btn.dataset.chave, descricaoFaixa(btn.dataset.inst, btn.dataset.chave));
+        },
+        {
+            nome: 'Atos 2',
+            links: {
+                canto:           'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_sem_voz.mp3',
+                violao:          'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_sem_violaoguitarra.mp3',
+                violao_isolado:  'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_violaoguitarra_isolado.mp3',
+                baixo:           'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_sem_baixo.mp3',
+                baixo_isolado:   'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_baixo_isolado.mp3',
+                cajon:           'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria.mp3',
+                cajon_isolado:   'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_bateria_isolado.mp3',
+                teclado:         'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_sem_teclado.mp3',
+                teclado_isolado: 'https://archive.org/download/gabriela_rocha_-_atos_2_mixdown_G_sem_bateria/gabriela_rocha_-_atos_2_mixdown_G_teclado_isolado.mp3'
             }
-        });
+        }
+    ];
+
+    const OBS_VIOLAO = 'Nestas trilhas não deu para separar o violão da guitarra, então os dois ficaram juntos.';
+
+    /* Instrumentos e faixas */
+    const INSTRUMENTOS = [
+        { id: 'canto',   nome: 'Voz',               cor: '#c4501a', faixas: [ { chave: 'canto', rotulo: 'Banda sem voz' } ] },
+        { id: 'violao',  nome: 'Violão e guitarra', cor: '#1b8a73', obs: OBS_VIOLAO,
+          faixas: [ { chave: 'violao', rotulo: 'Banda sem violão e guitarra' }, { chave: 'violao_isolado', rotulo: 'Só violão e guitarra' } ] },
+        { id: 'baixo',   nome: 'Contrabaixo',       cor: '#1670b8', faixas: [ { chave: 'baixo', rotulo: 'Banda sem o contrabaixo' }, { chave: 'baixo_isolado', rotulo: 'Só o contrabaixo' } ] },
+        { id: 'cajon',   nome: 'Cajon',             cor: '#6050d8', faixas: [ { chave: 'cajon', rotulo: 'Banda sem o cajon' }, { chave: 'cajon_isolado', rotulo: 'Só o cajon' } ] },
+        { id: 'teclado', nome: 'Teclado',           cor: '#a8326e', faixas: [ { chave: 'teclado', rotulo: 'Banda sem o teclado' }, { chave: 'teclado_isolado', rotulo: 'Só o teclado' } ] }
+    ];
+    const CHAVES = INSTRUMENTOS.flatMap(i => i.faixas.map(f => f.chave));
+
+    /* Converte links comuns de compartilhamento em links de reprodução direta */
+    function linkDireto(url) {
+        url = (url || '').trim();
+        if (!url) return '';
+        const m = url.match(/drive\.google\.com\/file\/d\/([^/?#]+)/) || url.match(/drive\.google\.com\/open\?id=([^&#]+)/);
+        if (m) return `https://drive.google.com/uc?export=download&id=${m[1]}`;
+        if (/dropbox\.com/.test(url)) {
+            return url.replace(/([?&])dl=[01]/, '$1raw=1') + (/[?&](raw|dl)=/.test(url) ? '' : (url.includes('?') ? '&raw=1' : '?raw=1'));
+        }
+        return url;
     }
-    </script>
+
+    function esc(s) {
+        return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    /* ---------- Renderização ---------- */
+    const abertas = new Set([0]);
+    const fmt = s => { if (!isFinite(s) || s < 0) s = 0; s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+    const ICONE_PLAY = '<svg class="ic-play" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+    const ICONE_PAUSA = '<svg class="ic-pausa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
+
+    function cardHTML(m, i) {
+        const aberta = abertas.has(i);
+        const total = CHAVES.filter(k => m.links[k]).length;
+        const faltam = INSTRUMENTOS.filter(inst => inst.faixas.every(f => !m.links[f.chave])).map(inst => inst.nome.toLowerCase());
+        let meta = total === CHAVES.length ? '<span>Todas as trilhas</span>'
+            : total ? `<span>${total} de ${CHAVES.length} trilhas</span>` : '<span class="falta">Trilhas ainda não disponíveis</span>';
+        if (total && faltam.length) meta += `<span class="falta">Sem trilha de ${esc(faltam.join(', '))}</span>`;
+
+        const insts = INSTRUMENTOS.map(inst =>
+            `<button class="inst" data-acao="instrumento" data-inst="${inst.id}" style="--ci:${inst.cor}"><i></i>${inst.nome}</button>`
+        ).join('');
+
+        return `
+        <article class="musica${aberta ? ' aberta' : ''}" data-indice="${i}" id="musica-${i + 1}">
+            <button class="cab" data-acao="abrir" aria-expanded="${aberta}">
+                <span class="num">${i + 1}</span>
+                <span class="tit"><span class="nome">${esc(m.nome)}</span><span class="meta">${meta}</span></span>
+                <svg class="seta" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="corpo">
+                <p class="pergunta">O que você vai ensaiar?</p>
+                <div class="insts">${insts}</div>
+                <div class="faixas" hidden></div>
+                <p class="obs" hidden></p>
+                <div class="transporte">
+                    <button class="play" data-acao="play" disabled aria-label="Tocar">${ICONE_PLAY}${ICONE_PAUSA}</button>
+                    <div class="trilha">
+                        <div class="status">Escolha o instrumento para carregar a trilha</div>
+                        <div class="barra"><input type="range" class="pos" min="0" max="0" step="0.1" value="0" disabled aria-label="Posição na trilha"><span class="tempo">0:00 / 0:00</span></div>
+                    </div>
+                    <audio preload="none"></audio>
+                </div>
+            </div>
+        </article>`;
+    }
+
+    const n = REPERTORIO.length;
+    document.getElementById('total').textContent = n === 1 ? '1 música' : n + ' músicas';
+    document.getElementById('setlist').innerHTML = REPERTORIO.map((m, i) =>
+        `<button class="sl${abertas.has(i) ? ' aqui' : ''}" data-ir="${i}" title="${esc(m.nome)}"><b>${i + 1}</b><span>${esc(m.nome)}</span></button>`
+    ).join('');
+    const lista = document.getElementById('lista-musicas');
+    lista.innerHTML = REPERTORIO.map(cardHTML).join('');
+
+    /* ---------- Player ---------- */
+    function atualizarTransporte(card) {
+        if (!card) return;
+        const audio = card.querySelector('audio');
+        const pos = card.querySelector('.pos');
+        const temSrc = !!audio.getAttribute('src');
+        const dur = isFinite(audio.duration) ? audio.duration : 0;
+        pos.max = dur;
+        pos.disabled = !temSrc || !dur;
+        if (!pos.matches(':active')) pos.value = audio.currentTime || 0;
+        card.querySelector('.tempo').textContent = `${fmt(audio.currentTime)} / ${fmt(dur)}`;
+        const tocando = temSrc && !audio.paused;
+        card.querySelector('.transporte').classList.toggle('tocando', tocando);
+        const play = card.querySelector('.play');
+        play.disabled = !temSrc;
+        play.setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar');
+    }
+
+    function tocar(card, chave, descricao) {
+        const musica = REPERTORIO[+card.dataset.indice];
+        const audio = card.querySelector('audio');
+        const status = card.querySelector('.status');
+        const url = linkDireto(musica.links[chave]);
+
+        // Mantém a posição e o estado de reprodução ao trocar de faixa
+        const tempo = audio.currentTime;
+        const tocando = !audio.paused;
+
+        audio.pause();
+        if (!url) {
+            audio.removeAttribute('src');
+            audio.load();
+            status.textContent = `${descricao}: trilha ainda não disponível para esta música.`;
+            status.classList.add('aviso');
+            atualizarTransporte(card);
+            return;
+        }
+
+        status.classList.remove('aviso');
+        status.textContent = `${descricao}: carregando…`;
+        audio.src = url;
+        audio.load();
+        audio.onloadedmetadata = () => {
+            if (tempo && tempo < audio.duration) audio.currentTime = tempo;
+            if (tocando) audio.play().catch(() => {});
+            status.textContent = descricao;
+            atualizarTransporte(card);
+        };
+        audio.onerror = () => {
+            status.textContent = `${descricao}: o áudio não carregou. Tente de novo em instantes.`;
+            status.classList.add('aviso');
+        };
+        atualizarTransporte(card);
+    }
+
+    function descricaoFaixa(instId, chave) {
+        const inst = INSTRUMENTOS.find(i => i.id === instId);
+        const faixa = inst.faixas.find(f => f.chave === chave);
+        return inst.faixas.length > 1 ? `${inst.nome}: ${faixa.rotulo.toLowerCase()}` : faixa.rotulo;
+    }
+
+    /* Toca apenas uma música por vez */
+    document.addEventListener('play', e => {
+        document.querySelectorAll('audio').forEach(a => { if (a !== e.target) a.pause(); });
+    }, true);
+
+    ['timeupdate', 'loadedmetadata', 'durationchange', 'play', 'pause', 'ended', 'emptied'].forEach(ev =>
+        document.addEventListener(ev, e => {
+            if (e.target instanceof HTMLAudioElement) atualizarTransporte(e.target.closest('.musica'));
+        }, true));
+
+    function abrirMusica(card, abrir) {
+        const i = +card.dataset.indice;
+        card.classList.toggle('aberta', abrir);
+        card.querySelector('.cab').setAttribute('aria-expanded', abrir);
+        if (abrir) abertas.add(i); else { abertas.delete(i); card.querySelector('audio').pause(); }
+        document.querySelectorAll('.sl').forEach(s => s.classList.toggle('aqui', abertas.has(+s.dataset.ir)));
+    }
+
+    /* ---------- Eventos ---------- */
+    lista.addEventListener('click', e => {
+        const btn = e.target.closest('[data-acao]');
+        if (!btn) return;
+        const acao = btn.dataset.acao;
+        const card = btn.closest('.musica');
+
+        if (acao === 'abrir') {
+            abrirMusica(card, !card.classList.contains('aberta'));
+        }
+
+        else if (acao === 'instrumento') {
+            const instId = btn.dataset.inst;
+            const inst = INSTRUMENTOS.find(i => i.id === instId);
+            card.querySelectorAll('.inst').forEach(b => b.classList.toggle('ativo', b === btn));
+            card.style.setProperty('--c', inst.cor);
+            const chavePadrao = inst.faixas[0].chave;
+            const faixas = card.querySelector('.faixas');
+            faixas.hidden = inst.faixas.length < 2;
+            faixas.innerHTML = inst.faixas.length < 2 ? '' : inst.faixas.map(f =>
+                `<button class="faixa${f.chave === chavePadrao ? ' ativo' : ''}" data-acao="faixa" data-inst="${inst.id}" data-chave="${f.chave}" aria-pressed="${f.chave === chavePadrao}">${f.rotulo}</button>`).join('');
+            const obs = card.querySelector('.obs');
+            obs.hidden = !inst.obs;
+            obs.textContent = inst.obs || '';
+            tocar(card, chavePadrao, descricaoFaixa(instId, chavePadrao));
+        }
+
+        else if (acao === 'faixa') {
+            card.querySelectorAll('.faixa').forEach(b => { b.classList.toggle('ativo', b === btn); b.setAttribute('aria-pressed', b === btn); });
+            tocar(card, btn.dataset.chave, descricaoFaixa(btn.dataset.inst, btn.dataset.chave));
+        }
+
+        else if (acao === 'play') {
+            const audio = card.querySelector('audio');
+            if (audio.paused) audio.play().catch(() => {
+                card.querySelector('.status').textContent = 'O navegador não deixou tocar. Toque no botão de novo.';
+            });
+            else audio.pause();
+        }
+    });
+
+    lista.addEventListener('input', e => {
+        if (!e.target.classList.contains('pos')) return;
+        e.target.closest('.musica').querySelector('audio').currentTime = +e.target.value;
+    });
+
+    document.getElementById('setlist').addEventListener('click', e => {
+        const b = e.target.closest('[data-ir]');
+        if (!b) return;
+        const card = lista.querySelector(`.musica[data-indice="${+b.dataset.ir}"]`);
+        if (!card) return;
+        abrirMusica(card, true);
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+}
+</script>
 </body>
 </html>
