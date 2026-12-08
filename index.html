@@ -54,12 +54,6 @@ button{font:inherit}
 .faixas{display:inline-flex;flex-wrap:wrap;gap:3px;margin-top:10px;padding:3px;border-radius:11px;background:var(--sup)}
 .faixa{min-height:42px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--mute);font-weight:500;cursor:pointer}
 .faixa.ativo{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--c)}
-.info{padding:18px 20px;border-radius:14px;background:var(--sup);border-left:4px solid var(--c)}
-.info h3{margin:0 0 6px;font:600 22px/1.15 'Barlow Condensed',sans-serif}
-.info p{margin:0 0 10px}
-.info ul{margin:0;padding-left:20px}
-.info li{margin:4px 0}
-.info li b{font-weight:600}
 .transporte{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 18px 12px 12px;border-radius:16px;background:color-mix(in srgb,var(--c) 10%,var(--bg))}
 .play{flex:none;width:54px;height:54px;border-radius:50%;border:0;background:var(--c);color:#fff;display:grid;place-items:center;cursor:pointer}
 .play:disabled{background:var(--linha);color:var(--mute);cursor:default}
@@ -102,72 +96,69 @@ button{font:inherit}
 {
 /* =====================================================================
    REPERTÓRIO
-   tipo 'unica'  → uma trilha completa (links.completa) e um texto informativo
-   tipo 'banda'  → trilhas separadas por instrumento
-   tom e bpm são opcionais (deixe '' ou 0 para esconder)
+   Cole cada link entre as aspas simples. Faixa sem link: deixe ''.
+   tom e bpm são opcionais (deixe '' ou 0 para esconder).
    ===================================================================== */
 const REPERTORIO = [
     {
-        nome: 'Renova-me',
-        tipo: 'unica',
-        tom: 'D', bpm: 96,
-        links: { completa: 'https://archive.org/download/emaus_-_morada_sem_bateria/aline_barros_-_renova_me_sem_voz.mp3' }
+        nome: 'Vim para adorar-te',
+        tom: 'E', bpm: 143,
+        links: {
+            canto:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/vim-para-adorar-te-1_sem_voz.mp3',
+            violao:          'https://archive.org/download/vim-para-adorar-te-1_sem_voz/vim-para-adorar-te-1_sem_violao.mp3',
+            violao_isolado:  'https://archive.org/download/vim-para-adorar-te-1_sem_voz/vim-para-adorar-te-1_violao_isolado.mp3',
+            cajon:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/vim-para-adorar-te-1_sem_bateria.mp3',
+            cajon_isolado:   'https://archive.org/download/vim-para-adorar-te-1_sem_voz/vim-para-adorar-te-1_bateria_isolada.mp3',
+            baixo:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/vim-para-adorar-te-1_sem_baixo.mp3',
+            baixo_isolado:   'https://archive.org/download/vim-para-adorar-te-1_sem_voz/vim-para-adorar-te-1_baixo_isolado.mp3',
+            teclado:         'https://archive.org/download/vim-para-adorar-te-1_mixdown_E_sem_teclado/vim-para-adorar-te-1_mixdown_E_sem_teclado.mp3',
+            teclado_isolado: 'https://archive.org/download/vim-para-adorar-te-1_mixdown_E_sem_teclado/vim-para-adorar-te-1_mixdown_E_teclado_isolado.mp3'
+        }
     },
     {
-        nome: 'Meu alvo é Cristo',
-        tipo: 'banda',
-        tom: 'Bb', bpm: 136,
-        links: { canto: 'https://archive.org/download/emaus_-_morada_sem_bateria/kleber_lucas_-_meu_alvo_sem_voz.mp3', 
-	violao: 'https://archive.org/download/emaus_-_morada_sem_bateria/kleber_lucas_-_meu_alvo_sem_violaoguitarra.mp3', 
-	violao_isolado: 'https://archive.org/download/emaus_-_morada_sem_bateria/kleber_lucas_-_meu_alvo_violaoguitarra_isolado.mp3', 
-	cajon: 'https://archive.org/download/emaus_-_morada_sem_bateria/kleber_lucas_-_meu_alvo_sem_bateria.mp3', 
-	cajon_isolado: 'https://archive.org/download/emaus_-_morada_sem_bateria/kleber_lucas_-_meu_alvo_bateria_isolada.mp3', 
-	baixo: 'https://archive.org/download/emaus_-_morada_sem_bateria/kleber_lucas_-_meu_alvo_sem_baixo.mp3', 
-	baixo_isolado: 'https://archive.org/download/emaus_-_morada_sem_bateria/kleber_lucas_-_meu_alvo_baixo_isolado.mp3', 
-	teclado: 'https://archive.org/download/emaus_-_morada_sem_bateria/kleber_lucas_-_meu_alvo_sem_teclado.mp3', 
-	teclado_isolado: 'https://archive.org/download/emaus_-_morada_sem_bateria/kleber_lucas_-_meu_alvo_teclado_isolado.mp3' }
+        nome: 'Senhor, te quero',
+        tom: 'E', bpm: 139,
+        links: {
+            canto:           'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_sem_voz.mp3',
+            violao:          'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_sem_violaoguitarra.mp3',
+            violao_isolado:  'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_violaoguitarra_isolado.mp3',
+            cajon:           'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_sem_bateria.mp3',
+            cajon_isolado:   'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_bateria_isolado.mp3',
+            baixo:           'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_sem_baixo.mp3',
+            baixo_isolado:   'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_baixo_isolado.mp3',
+            teclado:         'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_sem_teclado.mp3',
+            teclado_isolado: 'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_teclado_isolado.mp3'
+        }
+    },
+    {
+        nome: 'Nosso Deus é poderoso',
+        tom: 'G', bpm: 79,
+        links: {
+            canto:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_sem_voz.mp3',
+            violao:          'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_sem_violao.mp3',
+            violao_isolado:  'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_violao_isolado.mp3',
+            cajon:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_sem_bateria.mp3',
+            cajon_isolado:   'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_bateria_isolado.mp3',
+            baixo:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_sem_baixo.mp3',
+            baixo_isolado:   'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_baixo_isolado.mp3',
+            teclado:         '',
+            teclado_isolado: ''
+        }
     },
     {
         nome: 'Santo pra sempre',
-        tipo: 'banda',
-        tom: 'Db', bpm: 72,
-        links: { canto: 'https://archive.org/download/emaus_-_morada_sem_bateria/gabriel_guedes_-_santo_pra_sempre_sem_voz.mp3', 
-	violao: 'https://archive.org/download/emaus_-_morada_sem_bateria/gabriel_guedes_-_santo_pra_sempre_sem_violao_guitarra.mp3', 
-	violao_isolado: 'https://archive.org/download/emaus_-_morada_sem_bateria/gabriel_guedes_-_santo_pra_sempre_violaoguitarra_isolado.mp3', 
-	cajon: 'https://archive.org/download/emaus_-_morada_sem_bateria/gabriel_guedes_-_santo_pra_sempre_sem_bateria.mp3', 
-	cajon_isolado: 'https://archive.org/download/emaus_-_morada_sem_bateria/gabriel_guedes_-_santo_pra_sempre_bateria_isolado.mp3', 
-	baixo: 'https://archive.org/download/emaus_-_morada_sem_bateria/gabriel_guedes_-_santo_pra_sempre_sem_baixo.mp3', 
-	baixo_isolado: 'https://archive.org/download/emaus_-_morada_sem_bateria/gabriel_guedes_-_santo_pra_sempre_baixo_isolado.mp3', 
-	teclado: 'https://archive.org/download/emaus_-_morada_sem_bateria/gabriel_guedes_-_santo_pra_sempre_sem_teclado.mp3', 
-	teclado_isolado: 'https://archive.org/download/emaus_-_morada_sem_bateria/gabriel_guedes_-_santo_pra_sempre_teclado_isolado.mp3' }
-    },
-    {
-        nome: 'Só Tu És Santo',
-        tipo: 'banda',
-        tom: 'A', bpm: 125,
-        links: { canto: 'https://archive.org/download/emaus_-_morada_sem_bateria/so_tu_es_santo_-_morada_sem_voz.mp3', 
-	violao: 'https://archive.org/download/emaus_-_morada_sem_bateria/so_tu_es_santo_-_morada_sem_violaoguitarra.mp3', 
-	violao_isolado: 'https://archive.org/download/emaus_-_morada_sem_bateria/so_tu_es_santo_-_morada_violaoguitarra_isolado.mp3', 
-	cajon: 'https://archive.org/download/emaus_-_morada_sem_bateria/so_tu_es_santo_-_morada_sem_bateria.mp3', 
-	cajon_isolado: 'https://archive.org/download/emaus_-_morada_sem_bateria/so_tu_es_santo_-_morada_bateria_isolada.mp3', 
-	baixo: 'https://archive.org/download/emaus_-_morada_sem_bateria/so_tu_es_santo_-_morada_sem_baixo.mp3', 
-	baixo_isolado: 'https://archive.org/download/emaus_-_morada_sem_bateria/so_tu_es_santo_-_morada_baixo_isolado.mp3', 
-	teclado: 'https://archive.org/download/emaus_-_morada_sem_bateria/so_tu_es_santo_-_morada_sem_teclado.mp3', 
-	teclado_isolado: 'https://archive.org/download/emaus_-_morada_sem_bateria/so_tu_es_santo_-_morada_teclado%20isolado.mp3' }
-    },
-    {
-        nome: 'Emaús',
-        tipo: 'banda',
-        tom: 'B', bpm: 143,
-        links: { canto: 'https://archive.org/download/emaus_-_morada_sem_bateria/emaus_-_morada_sem_voz.mp3', 
-	violao: 'https://archive.org/download/emaus_-_morada_sem_bateria/emaus_-_morada_sem_violaoguitarra.mp3', 
-	violao_isolado: 'https://archive.org/download/emaus_-_morada_sem_bateria/emaus_-_morada_violaoguitarra_isolado.mp3', 
-	cajon: 'https://archive.org/download/emaus_-_morada_sem_bateria/emaus_-_morada_sem_bateria_files.xml', 
-	cajon_isolado: 'https://archive.org/download/emaus_-_morada_sem_bateria/emaus_-_morada_bateira_isolado.mp3', 
-	baixo: 'https://archive.org/download/emaus_-_morada_sem_bateria/emaus_-_morada_sem_baixo.mp3', 
-	baixo_isolado: 'https://archive.org/download/emaus_-_morada_sem_bateria/emaus_-_morada_baixo_isolado.mp3', 
-	teclado: 'https://archive.org/download/emaus_-_morada_sem_bateria/emaus_-_morada_sem_teclado.mp3', 
-	teclado_isolado: 'https://archive.org/download/emaus_-_morada_sem_bateria/emaus_-_morada_teclado_isolado.mp3' }
+        tom: 'E', bpm: 72,
+        links: {
+            canto:           'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_voz.mp3',
+            violao:          'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_violaoguitarra.mp3',
+            violao_isolado:  'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_violaoguitarra_isolado.mp3',
+            cajon:           'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria.mp3',
+            cajon_isolado:   'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_bateria_isolada.mp3',
+            baixo:           'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_baixo.mp3',
+            baixo_isolado:   'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_baixo_isolado.mp3',
+            teclado:         'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_teclado.mp3',
+            teclado_isolado: 'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_teclado_isolado.mp3'
+        }
     }
 ];
 
@@ -175,11 +166,10 @@ const INSTRUMENTOS = [
     { id: 'canto',  nome: 'Voz',         cor: '#c4501a', faixas: [ { chave: 'canto',  rotulo: 'Banda sem voz' } ] },
     { id: 'violao', nome: 'Violão',      cor: '#1b8a73', faixas: [ { chave: 'violao', rotulo: 'Banda sem o violão' }, { chave: 'violao_isolado', rotulo: 'Só o violão' } ] },
     { id: 'cajon',  nome: 'Cajon',       cor: '#6050d8', faixas: [ { chave: 'cajon',  rotulo: 'Banda sem o cajon' }, { chave: 'cajon_isolado',  rotulo: 'Só o cajon' } ] },
-    { id: 'baixo',  nome: 'Baixo', cor: '#1670b8', faixas: [ { chave: 'baixo',  rotulo: 'Banda sem o contrabaixo' }, { chave: 'baixo_isolado',  rotulo: 'Só o contrabaixo' } ] },
+    { id: 'baixo',  nome: 'Contrabaixo', cor: '#1670b8', faixas: [ { chave: 'baixo',  rotulo: 'Banda sem o contrabaixo' }, { chave: 'baixo_isolado',  rotulo: 'Só o contrabaixo' } ] },
     { id: 'teclado', nome: 'Teclado',    cor: '#a8326e', faixas: [ { chave: 'teclado', rotulo: 'Banda sem o teclado' }, { chave: 'teclado_isolado', rotulo: 'Só o teclado' } ] }
 ];
 const CHAVES = INSTRUMENTOS.flatMap(i => i.faixas.map(f => f.chave));
-const COR_UNICA = '#1b8a73';
 
 const repertorio = REPERTORIO.map((m, i) => ({ ...m, id: 'm' + i }));
 
@@ -206,13 +196,9 @@ function metaHTML(m) {
     let meta = '';
     if (m.tom) meta += `<span class="tom">Tom ${esc(m.tom)}</span>`;
     if (m.bpm) meta += `<span>${esc(m.bpm)} bpm</span>`;
-    if (m.tipo === 'unica') {
-        meta += '<span>Voz e violão, trilha única</span>';
-    } else {
-        const total = CHAVES.filter(k => m.links[k]).length;
-        meta += total === CHAVES.length ? '<span>Todas as trilhas</span>'
-            : total ? `<span>${total} de ${CHAVES.length} trilhas</span>` : '<span>Trilhas em breve</span>';
-    }
+    const total = CHAVES.filter(k => m.links[k]).length;
+    meta += total === CHAVES.length ? '<span>Todas as trilhas</span>'
+        : total ? `<span>${total} de ${CHAVES.length} trilhas</span>` : '<span>Trilhas em breve</span>';
     return meta;
 }
 
@@ -227,19 +213,6 @@ function transporteHTML(texto, classe) {
     </div>`;
 }
 
-function corpoUnica(m) {
-    return `<div class="info">
-            <h3>Versão só com voz e violão</h3>
-            <p>Esta música foi gravada apenas com voz e violão. Por isso não há trilhas separadas por instrumento: todo mundo ensaia com a mesma gravação completa.</p>
-            <ul>
-                <li><b>Voz:</b> ouça para firmar a letra, a melodia e as entradas.</li>
-                <li><b>Violão:</b> toque junto e confira a levada, a dinâmica e as passagens.</li>
-                <li><b>Cajon, contrabaixo e teclado:</b> use a gravação para conhecer a estrutura e combine com a equipe se e onde vão entrar no arranjo.</li>
-            </ul>
-        </div>
-        ${m.links.completa ? transporteHTML('Trilha completa: voz e violão') : transporteHTML('Trilha completa: link ainda não disponível', 'espera')}`;
-}
-
 function corpoBanda() {
     const insts = INSTRUMENTOS.map(inst =>
         `<button class="inst" data-acao="instrumento" data-inst="${inst.id}" style="--ci:${inst.cor}"><i></i>${inst.nome}</button>`).join('');
@@ -251,14 +224,13 @@ function corpoBanda() {
 
 function cardHTML(m, i) {
     const aberta = abertas.has(m.id);
-    const cor = m.tipo === 'unica' ? `style="--c:${COR_UNICA}"` : '';
-    return `<article class="musica${aberta ? ' aberta' : ''}" data-id="${m.id}" ${cor}>
+    return `<article class="musica${aberta ? ' aberta' : ''}" data-id="${m.id}">
         <button class="cab" data-acao="abrir" aria-expanded="${aberta}">
             <span class="num">${i + 1}</span>
             <span class="tit"><span class="nome">${esc(m.nome)}</span><span class="meta">${metaHTML(m)}</span></span>
             <svg class="seta" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <div class="corpo">${m.tipo === 'unica' ? corpoUnica(m) : corpoBanda()}</div>
+        <div class="corpo">${corpoBanda()}</div>
     </article>`;
 }
 
@@ -266,17 +238,8 @@ function render() {
     const n = repertorio.length;
     document.getElementById('total').textContent = n === 1 ? '1 música' : n + ' músicas';
     document.getElementById('setlist').innerHTML = repertorio.map((m, i) =>
-        `<button class="sl${abertas.has(m.id) ? ' aqui' : ''}" data-ir="${m.id}" title="${esc(m.nome)}"><b>${i + 1}</b><span>${esc(m.tom || m.nome)}</span></button>`).join('');
+        `<button class="sl${abertas.has(m.id) ? ' aqui' : ''}" data-ir="${m.id}" title="${esc(m.nome)}"><b>${i + 1}</b><span>${esc(m.nome)}</span></button>`).join('');
     document.getElementById('lista-musicas').innerHTML = repertorio.map(cardHTML).join('');
-    repertorio.forEach(m => {
-        if (m.tipo === 'unica' && m.links.completa) {
-            const card = document.querySelector(`.musica[data-id="${m.id}"]`);
-            const audio = card.querySelector('audio');
-            audio.src = linkDireto(m.links.completa);
-            audio.onerror = () => { const st = card.querySelector('.status'); st.textContent = 'O áudio não carregou. Tente de novo mais tarde.'; st.className = 'status aviso'; };
-            atualizarTransporte(card);
-        }
-    });
 }
 
 /* ---------- Player ---------- */
