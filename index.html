@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Repertório para ensaio</title>
+<title>Repertório de Natal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@ button{font:inherit}
 .corpo{display:none;padding:0 0 32px calc(3.4rem + 14px)}
 .aberta .corpo{display:block}
 .pergunta{margin:0 0 8px;font-size:15px;color:var(--mute)}
-.insts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.insts{display:grid;grid-template-columns:repeat(5,auto);gap:8px}
 .inst{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 12px;border:1.5px solid var(--linha);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;text-align:left}
 .inst i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--ci)}
 .inst:hover{border-color:var(--ci)}
@@ -84,7 +84,7 @@ button{font:inherit}
 
 <header class="banda">
     <div class="banda-in">
-        <h1>Repertório para ensaio</h1>
+        <h1>Repertório de Natal</h1>
         <p class="sub"><span id="total"></span>. Abra uma música, escolha o seu instrumento e toque junto com a trilha.</p>
         <nav class="setlist" id="setlist" aria-label="Ordem das músicas"></nav>
     </div>
@@ -97,67 +97,75 @@ button{font:inherit}
 /* =====================================================================
    REPERTÓRIO
    Cole cada link entre as aspas simples. Faixa sem link: deixe ''.
+   Use link direto de mp3 (archive.org, seu servidor ou audio/arquivo.mp3).
    tom e bpm são opcionais (deixe '' ou 0 para esconder).
+   Música com uma versão só usa "unica" no lugar de "links".
    ===================================================================== */
 const REPERTORIO = [
     {
-        nome: 'Vim para adorar-te',
-        tom: 'E', bpm: 143,
+        nome: 'Noite de Paz',
+        tom: '', bpm: 0,
+        rotulo: 'Versão normal, voz e violão',
+        unica: 'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/noite_de_paz_-_novo_canto_versao_unica.mp3'
+    },
+    {
+        nome: 'Ó vinde adoremos',
+        tom: '', bpm: 0,
         links: {
-            canto:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/vim-para-adorar-te-1_sem_voz.mp3',
-            violao:          'https://archive.org/download/vim-para-adorar-te-1_sem_voz/vim-para-adorar-te-1_sem_violao.mp3',
-            violao_isolado:  'https://archive.org/download/vim-para-adorar-te-1_sem_voz/vim-para-adorar-te-1_violao_isolado.mp3',
-            cajon:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/vim-para-adorar-te-1_sem_bateria.mp3',
-            cajon_isolado:   'https://archive.org/download/vim-para-adorar-te-1_sem_voz/vim-para-adorar-te-1_bateria_isolada.mp3',
-            baixo:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/vim-para-adorar-te-1_sem_baixo.mp3',
-            baixo_isolado:   'https://archive.org/download/vim-para-adorar-te-1_sem_voz/vim-para-adorar-te-1_baixo_isolado.mp3',
-            teclado:         'https://archive.org/download/vim-para-adorar-te-1_mixdown_E_sem_teclado/vim-para-adorar-te-1_mixdown_E_sem_teclado.mp3',
-            teclado_isolado: 'https://archive.org/download/vim-para-adorar-te-1_mixdown_E_sem_teclado/vim-para-adorar-te-1_mixdown_E_teclado_isolado.mp3'
+            canto:           'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/_vinde_adoremos_-_projeto_sola_sem_voz.mp3',
+            violao:          'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/_vinde_adoremos_-_projeto_sola_sem_violaoguitarra.mp3',
+            violao_isolado:  'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/_vinde_adoremos_-_projeto_sola_violaoguitarra_isolado.mp3',
+            cajon:           'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/_vinde_adoremos_-_projeto_sola_sem_bateria.mp3',
+            cajon_isolado:   'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/_vinde_adoremos_-_projeto_sola_bateria_isolada.mp3',
+            baixo:           'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/_vinde_adoremos_-_projeto_sola_sem_baixo.mp3',
+            baixo_isolado:   'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/_vinde_adoremos_-_projeto_sola_baixo_isolado.mp3',
+            teclado:         'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/_vinde_adoremos_-_projeto_sola_sem_teclado.mp3',
+            teclado_isolado: 'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/_vinde_adoremos_-_projeto_sola_teclado_isolado.mp3'
         }
     },
     {
-        nome: 'Senhor, te quero',
-        tom: 'E', bpm: 139,
+        nome: 'Glória in Excelsis Deo',
+        tom: '', bpm: 0,
         links: {
-            canto:           'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_sem_voz.mp3',
-            violao:          'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_sem_violaoguitarra.mp3',
-            violao_isolado:  'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_violaoguitarra_isolado.mp3',
-            cajon:           'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_sem_bateria.mp3',
-            cajon_isolado:   'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_bateria_isolado.mp3',
-            baixo:           'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_sem_baixo.mp3',
-            baixo_isolado:   'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_baixo_isolado.mp3',
-            teclado:         'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_sem_teclado.mp3',
-            teclado_isolado: 'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/vineyard_-_senhor_te_quero_mixdown_E_teclado_isolado.mp3'
+            canto:           'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/glria_in_excelsis_deo_-_musical_de_natal_ipb_sem_voz.mp3',
+            violao:          'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/glria_in_excelsis_deo_-_musical_de_natal_ipb_sem_violaoguitarra.mp3',
+            violao_isolado:  'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/glria_in_excelsis_deo_-_musical_de_natal_ipb_violaoguitarra_isolado.mp3',
+            cajon:           'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/glria_in_excelsis_deo_-_musical_de_natal_ipb_sem_bateria.mp3',
+            cajon_isolado:   'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/glria_in_excelsis_deo_-_musical_de_natal_ipb_bateria_isolado.mp3',
+            baixo:           'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/glria_in_excelsis_deo_-_musical_de_natal_ipb_sem_baixo.mp3',
+            baixo_isolado:   'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/glria_in_excelsis_deo_-_musical_de_natal_ipb_baixo_isolado.mp3',
+            teclado:         'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/glria_in_excelsis_deo_-_musical_de_natal_ipb_sem_teclado.mp3',
+            teclado_isolado: 'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/glria_in_excelsis_deo_-_musical_de_natal_ipb_teclado_isolado.mp3'
         }
     },
     {
-        nome: 'Nosso Deus é poderoso',
-        tom: 'G', bpm: 79,
+        nome: 'Hosana',
+        tom: '', bpm: 0,
         links: {
-            canto:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_sem_voz.mp3',
-            violao:          'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_sem_violao.mp3',
-            violao_isolado:  'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_violao_isolado.mp3',
-            cajon:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_sem_bateria.mp3',
-            cajon_isolado:   'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_bateria_isolado.mp3',
-            baixo:           'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_sem_baixo.mp3',
-            baixo_isolado:   'https://archive.org/download/vim-para-adorar-te-1_sem_voz/nosso_deus_e_poderoso_baixo_isolado.mp3',
-            teclado:         '',
-            teclado_isolado: ''
+            canto:           'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/felipe_rodrigues_-_hosana_sem_voz.mp3',
+            violao:          'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/felipe_rodrigues_-_hosana_sem_violaoguitarra.mp3',
+            violao_isolado:  'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/felipe_rodrigues_-_hosana_violaoguitarra_isolada.mp3',
+            cajon:           'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/felipe_rodrigues_-_hosana_sem_bateria.mp3',
+            cajon_isolado:   'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/felipe_rodrigues_-_hosana_bateria_isolada.mp3',
+            baixo:           'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/felipe_rodrigues_-_hosana_sem_baixo.mp3',
+            baixo_isolado:   'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/felipe_rodrigues_-_hosana_baixo_isolado.mp3',
+            teclado:         'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/felipe_rodrigues_-_hosana_sem_teclado.mp3',
+            teclado_isolado: 'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/felipe_rodrigues_-_hosana_teclado_isolado.mp3'
         }
     },
     {
-        nome: 'Santo pra sempre',
-        tom: 'E', bpm: 72,
+        nome: 'Isaías 9',
+        tom: '', bpm: 0,
         links: {
-            canto:           'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_voz.mp3',
-            violao:          'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_violaoguitarra.mp3',
-            violao_isolado:  'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_violaoguitarra_isolado.mp3',
-            cajon:           'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria.mp3',
-            cajon_isolado:   'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_bateria_isolada.mp3',
-            baixo:           'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_baixo.mp3',
-            baixo_isolado:   'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_baixo_isolado.mp3',
-            teclado:         'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_teclado.mp3',
-            teclado_isolado: 'https://archive.org/download/gabriel_guedes_-_santo_pra_sempre_mixdown_E_sem_bateria/gabriel_guedes_-_santo_pra_sempre_mixdown_E_teclado_isolado.mp3'
+            canto:           'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/adoracao_central_-_isa5as_9_mixdown_sem_voz.mp3',
+            violao:          'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/adoracao_central_-_isaias_9_mixdown_sem_violaoguitarra.mp3',
+            violao_isolado:  'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/adoracao_central_-_isaias_9_mixdown_violaoguitarra_isolado.mp3',
+            cajon:           'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/adoracao_central_-_isaias_9_mixdown_sem_bateria.mp3',
+            cajon_isolado:   'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/adoracao_central_-_isaias_9_mixdown_bateria_isolado.mp3',
+            baixo:           'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/adoracao_central_-_isaias_9_mixdown_sem_baixo.mp3',
+            baixo_isolado:   'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/adoracao_central_-_isaias_9_mixdown_baixo_isolado.mp3',
+            teclado:         'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/adoracao_central_-_isaias_9_mixdown_sem_teclado.mp3',
+            teclado_isolado: 'https://archive.org/download/vinde-adoremos-projeto-sola-sem-voz/adoracao_central_-_isaias_9_mixdown_teclado_isolado.mp3'
         }
     }
 ];
@@ -166,24 +174,14 @@ const INSTRUMENTOS = [
     { id: 'canto',  nome: 'Voz',         cor: '#c4501a', faixas: [ { chave: 'canto',  rotulo: 'Banda sem voz' } ] },
     { id: 'violao', nome: 'Violão',      cor: '#1b8a73', faixas: [ { chave: 'violao', rotulo: 'Banda sem o violão' }, { chave: 'violao_isolado', rotulo: 'Só o violão' } ] },
     { id: 'cajon',  nome: 'Cajon',       cor: '#6050d8', faixas: [ { chave: 'cajon',  rotulo: 'Banda sem o cajon' }, { chave: 'cajon_isolado',  rotulo: 'Só o cajon' } ] },
-    { id: 'baixo',  nome: 'Baixo', cor: '#1670b8', faixas: [ { chave: 'baixo',  rotulo: 'Banda sem o contrabaixo' }, { chave: 'baixo_isolado',  rotulo: 'Só o contrabaixo' } ] },
+    { id: 'baixo',  nome: 'Contrabaixo', cor: '#1670b8', faixas: [ { chave: 'baixo',  rotulo: 'Banda sem o contrabaixo' }, { chave: 'baixo_isolado',  rotulo: 'Só o contrabaixo' } ] },
     { id: 'teclado', nome: 'Teclado',    cor: '#a8326e', faixas: [ { chave: 'teclado', rotulo: 'Banda sem o teclado' }, { chave: 'teclado_isolado', rotulo: 'Só o teclado' } ] }
 ];
 const CHAVES = INSTRUMENTOS.flatMap(i => i.faixas.map(f => f.chave));
 
 const repertorio = REPERTORIO.map((m, i) => ({ ...m, id: 'm' + i }));
 
-/* Converte links de compartilhamento comuns em links de reprodução direta */
-function linkDireto(url) {
-    url = (url || '').trim();
-    if (!url) return '';
-    const m = url.match(/drive\.google\.com\/file\/d\/([^/?#]+)/) || url.match(/drive\.google\.com\/open\?id=([^&#]+)/);
-    if (m) return `https://drive.google.com/uc?export=download&id=${m[1]}`;
-    if (/dropbox\.com/.test(url)) {
-        return url.replace(/([?&])dl=[01]/, '$1raw=1') + (/[?&](raw|dl)=/.test(url) ? '' : (url.includes('?') ? '&raw=1' : '?raw=1'));
-    }
-    return url;
-}
+const linkDe = (m, chave) => ((chave === 'unica' ? m.unica : m.links[chave]) || '').trim();
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = s => { if (!isFinite(s) || s < 0) s = 0; s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -196,7 +194,8 @@ function metaHTML(m) {
     let meta = '';
     if (m.tom) meta += `<span class="tom">Tom ${esc(m.tom)}</span>`;
     if (m.bpm) meta += `<span>${esc(m.bpm)} bpm</span>`;
-    const total = CHAVES.filter(k => m.links[k]).length;
+    if (m.unica) return meta + `<span>${esc(m.rotulo)}</span>`;
+    const total = CHAVES.filter(k => linkDe(m, k)).length;
     meta += total === CHAVES.length ? '<span>Todas as trilhas</span>'
         : total ? `<span>${total} de ${CHAVES.length} trilhas</span>` : '<span>Trilhas em breve</span>';
     return meta;
@@ -209,7 +208,7 @@ function transporteHTML(texto, classe) {
             <div class="status ${classe || ''}">${texto}</div>
             <div class="barra"><input type="range" class="pos" min="0" max="0" step="0.1" value="0" disabled aria-label="Posição na trilha"><span class="tempo">0:00 / 0:00</span></div>
         </div>
-        <audio preload="none"></audio>
+        <audio preload="metadata"></audio>
     </div>`;
 }
 
@@ -222,6 +221,10 @@ function corpoBanda() {
         ${transporteHTML('Escolha o instrumento para carregar a trilha', 'espera')}`;
 }
 
+function corpoUnica(m) {
+    return transporteHTML(`${esc(m.rotulo)}`, 'espera');
+}
+
 function cardHTML(m, i) {
     const aberta = abertas.has(m.id);
     return `<article class="musica${aberta ? ' aberta' : ''}" data-id="${m.id}">
@@ -230,7 +233,7 @@ function cardHTML(m, i) {
             <span class="tit"><span class="nome">${esc(m.nome)}</span><span class="meta">${metaHTML(m)}</span></span>
             <svg class="seta" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <div class="corpo">${corpoBanda()}</div>
+        <div class="corpo">${m.unica ? corpoUnica(m) : corpoBanda()}</div>
     </article>`;
 }
 
@@ -264,34 +267,45 @@ function tocar(card, chave, descricao) {
     const musica = repertorio.find(m => m.id === card.dataset.id);
     const audio = card.querySelector('audio');
     const status = card.querySelector('.status');
-    const url = linkDireto(musica.links[chave]);
-    const tempo = audio.currentTime;
-    const tocando = !audio.paused;
+    const url = linkDe(musica, chave);
+    /* Troca rápida: se a trilha anterior ainda não carregou, vale o ponto guardado antes dela */
+    const { tempo, tocando } = card._retomar = card._retomar || { tempo: audio.currentTime, tocando: !audio.paused };
+    const dizer = (texto, classe) => { status.textContent = texto; status.className = 'status ' + (classe || ''); };
 
     audio.pause();
     if (!url) {
+        card._retomar = null;
+        audio.onerror = null;
         audio.removeAttribute('src');
         audio.load();
-        status.textContent = `${descricao}: ainda não disponível`;
-        status.className = 'status espera';
         atualizarTransporte(card);
+        dizer(`${descricao}: ainda não disponível`, 'espera');
         return;
     }
-    status.className = 'status';
-    status.textContent = `${descricao}: carregando…`;
-    audio.src = url;
-    audio.load();
+    dizer(`${descricao}: carregando…`, 'espera');
     audio.onloadedmetadata = () => {
+        card._retomar = null;
         if (tempo && tempo < audio.duration) audio.currentTime = tempo;
         if (tocando) audio.play().catch(() => {});
-        status.textContent = descricao;
+        dizer(descricao);
         atualizarTransporte(card);
     };
     audio.onerror = () => {
-        status.textContent = `${descricao}: o áudio não carregou. Tente de novo mais tarde.`;
-        status.className = 'status aviso';
+        card._retomar = null;
+        card._pronta = false;
+        dizer(`${descricao}: o áudio não carregou. Confira o link e tente de novo.`, 'aviso');
     };
+    audio.src = url;
+    audio.load();
     atualizarTransporte(card);
+}
+
+/* Música de versão única: carrega ao abrir */
+function prepararUnica(card) {
+    const m = repertorio.find(x => x.id === card.dataset.id);
+    if (!m.unica || card._pronta) return;
+    card._pronta = true;
+    tocar(card, 'unica', m.rotulo);
 }
 
 function descricaoFaixa(instId, chave) {
@@ -314,7 +328,7 @@ function abrirMusica(card, abrir) {
     const id = card.dataset.id;
     card.classList.toggle('aberta', abrir);
     card.querySelector('.cab').setAttribute('aria-expanded', abrir);
-    if (abrir) abertas.add(id); else { abertas.delete(id); card.querySelector('audio').pause(); }
+    if (abrir) { abertas.add(id); prepararUnica(card); } else { abertas.delete(id); card.querySelector('audio').pause(); }
     document.querySelectorAll('.sl').forEach(s => s.classList.toggle('aqui', abertas.has(s.dataset.ir)));
 }
 
@@ -369,6 +383,7 @@ document.getElementById('setlist').addEventListener('click', e => {
 });
 
 render();
+document.querySelectorAll('.musica.aberta').forEach(prepararUnica);
 }
 </script>
 </body>
